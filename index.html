@@ -123,103 +123,6 @@ input{font:inherit;font-size:16px}
 .done{text-align:center;padding:10px 10px 20px}
 .done svg{width:160px;height:160px}
 .done h2{font-size:34px;margin-bottom:6px}
-
-/* Journey */
-.next{border-radius:28px;padding:16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:22px;box-shadow:0 14px 22px -16px rgba(27,34,71,.4)}
-.nextart svg{width:96px;height:96px}
-.next small{font-size:12px;font-weight:600;color:rgba(27,34,71,.6);letter-spacing:.04em;text-transform:uppercase}
-.next h3{font-size:24px;margin:2px 0 4px}
-.next p{margin:0 0 12px;font-size:14px;color:#55566e;line-height:1.4}
-.row.left{justify-content:flex-start;gap:8px}
-.row.left .pill{flex:0 1 auto;padding:0 18px;font-size:15px;min-height:44px}
-.pill.small{min-height:40px;padding:0 16px;font-size:14px}
-.pill svg{flex:none}
-.route{list-style:none;margin:0;padding:0;position:relative}
-.route::before{content:"";position:absolute;left:31px;top:30px;bottom:30px;border-left:3px dashed #e8c9bf}
-.route li button{display:grid;grid-template-columns:64px minmax(0,1fr) 30px;gap:14px;align-items:center;width:100%;text-align:left;padding:6px 0}
-.route .dot{width:64px;height:64px;border-radius:50%;background:var(--white);display:grid;place-items:center;position:relative;box-shadow:0 6px 14px -8px rgba(27,34,71,.45);border:3px solid var(--cream)}
-.route .dot svg{width:46px;height:46px}
-.route .rt b{display:block;color:var(--navy);font-size:16px}
-.route .rt span{font-size:13px;color:#77778a}
-.route .st{color:var(--mute);display:grid;place-items:center;font-weight:700}
-.route .done .dot{background:var(--sage)}.route .done .st{color:var(--ok);font-size:20px}
-.route .now .dot{background:var(--pink);box-shadow:0 0 0 4px var(--orange)}.route .now .st{color:var(--orange)}
-.route .off .dot svg{opacity:.4;filter:grayscale(.7)}
-.tabs.sub{margin-top:-4px}.tabs.sub button{font-size:15px}
-/* Passport */
-.passport{background:#24305e;color:#fff;border-radius:28px;padding:20px;box-shadow:0 18px 30px -18px rgba(27,34,71,.6)}
-.pphead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-.pphead small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.pphead h3{color:#fff;font-size:26px}
-.pphead span{font-size:13px;opacity:.8}
-.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#fdf7ee;border-radius:18px;padding:12px}
-.stamp{width:100%;height:auto;color:#c9bdb0}
-.stamp.on{color:var(--orange)}
-.stamp.on:nth-child(3n+2){color:#3f5ea8}.stamp.on:nth-child(3n){color:var(--ok)}
-.recipe{background:var(--white);border-radius:24px;padding:6px 18px;box-shadow:0 8px 16px -12px rgba(27,34,71,.35)}
-.recipe ul{list-style:none;margin:0;padding:0}
-.recipe li{padding:10px 0;border-bottom:1px dashed #eadfd3;display:flex;flex-direction:column}
-.recipe li:last-child{border:0}
-.recipe li b{color:var(--navy)}.recipe li span{font-size:13px;color:#77778a}
-.recipe li.miss b{color:#cfc4b8;letter-spacing:.2em}
-.rtitle{font-weight:700;color:var(--orange);margin:10px 0 0;font-size:18px}
-/* Letter + scene */
-.letter{background:var(--white);border-radius:24px;padding:20px 22px;box-shadow:0 12px 20px -16px rgba(27,34,71,.45);position:relative;border-top:6px solid var(--orange)}
-.letter p{margin:0 0 10px}
-.letter .sig{font-weight:700;color:var(--navy);font-style:italic}
-.nameform{display:grid;gap:10px;margin-top:20px}
-.nameform label{font-weight:700;color:var(--navy)}
-.scene{background:var(--white);border-radius:24px;padding:16px;margin-bottom:18px;box-shadow:0 8px 16px -12px rgba(27,34,71,.35)}
-.scene small{display:block;font-weight:600;color:var(--mute);margin-bottom:8px}
-.bub{display:flex;gap:10px;align-items:center;margin:8px 0;background:var(--blue);border-radius:20px 20px 20px 6px;padding:8px 14px 8px 8px;max-width:92%}
-.bub.me{margin-left:auto;background:var(--pink);border-radius:20px 20px 6px 20px}
-.bub b{display:block;color:var(--navy)}.bub span span{font-size:13px;color:#66667a}
-.spk.sm{width:36px;height:36px;min-height:36px;flex:none;background:var(--white)}
-.tabs .esc{display:flex;align-items:center;gap:4px;color:var(--orange)}
-/* Room */
-.room{text-align:center;padding:4px 0 10px}
-.room h2{font-size:28px;margin:4px 0 8px}
-.room p{margin:0 auto 12px;max-width:440px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
-.small{font-size:14px;color:#66667a}
-.locks{display:flex;justify-content:center;gap:10px;margin:16px 0}
-.lk{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--white);color:#b9b0a6;box-shadow:0 6px 12px -8px rgba(27,34,71,.4)}
-.lk.cur{color:var(--orange);box-shadow:0 0 0 3px var(--orange)}
-.lk.open{background:var(--sage);color:var(--ok)}
-.locks.mini{margin:0 0 12px}.locks.mini .lk{width:40px;height:40px}
-.rt2{font-size:22px!important}
-.padbig{width:96px;height:96px;margin:6px auto 12px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--navy);box-shadow:0 10px 20px -12px rgba(27,34,71,.5)}
-.padbig svg{width:48px;height:48px}.padbig.open{background:var(--sage);color:var(--ok)}
-.paper{background:#fffaf0;border:1px solid #eadfd3;border-radius:6px;padding:12px 18px;text-align:left;max-width:300px;margin:0 auto 12px;transform:rotate(-1.5deg);box-shadow:0 8px 14px -10px rgba(27,34,71,.4);font-weight:700;color:var(--navy)}
-.paper ol{margin:6px 0 0;padding-left:22px;font-size:20px}
-.cipher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:left;margin:0 0 14px}
-.cipher div{background:var(--white);border-radius:12px;padding:6px 10px;display:flex;gap:10px;align-items:center;font-size:14px}
-.cipher b{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none;font-size:14px}
-.codebox,.slots{display:flex;justify-content:center;gap:8px;margin:6px 0 12px}
-.codebox span,.slots span{width:50px;height:58px;border-radius:14px;background:var(--white);border:2px solid #eadfd3;display:grid;place-items:center;font-size:26px;font-weight:700;color:var(--navy)}
-.slots{gap:5px}.slots span{flex:1 1 0;max-width:42px;width:auto;height:48px;font-size:22px}
-.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:320px;margin:0 auto 12px}
-.keys button,.tiles button{background:var(--white);border-radius:14px;font-weight:700;font-size:20px;color:var(--navy);box-shadow:0 4px 0 #eadfd3}
-.keys button:active,.tiles button:active{transform:translateY(2px);box-shadow:0 2px 0 #eadfd3}
-.keys .del,.tiles .del{background:var(--pink);color:var(--oranged);box-shadow:0 4px 0 var(--pinkd)}
-.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 12px}
-.tiles button{min-width:46px;padding:0 12px}
-.tiles button:disabled{opacity:.25}
-.tiles.words button{font-size:17px}
-.clue{font-weight:700;color:var(--navy);font-size:18px}
-.sentence{min-height:58px;background:var(--white);border:2px dashed #eadfd3;border-radius:18px;padding:12px;font-size:20px;font-weight:700;color:var(--navy);margin:6px 0 12px}
-.sentence i{font-weight:400;color:var(--mute);font-size:15px}
-.hint{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.hintbox{background:var(--butter);border-radius:14px;padding:8px 14px;display:inline-block;font-weight:600}
-.room .opts button:disabled{opacity:.6}
-.shake{animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
-.win .row{flex-direction:column;max-width:360px;margin:0 auto}.win .row .pill{flex:none;width:100%}
-.win .stamp{width:150px;color:var(--orange);margin:6px auto 10px;display:block}
-.reward{background:var(--butter);border-radius:20px;padding:14px;margin:0 auto 12px;max-width:360px;display:flex;flex-direction:column}
-.reward small{font-size:12px;font-weight:600;color:#8a6a2a;text-transform:uppercase;letter-spacing:.05em}
-.reward b{font-size:20px;color:var(--navy)}
-.reward span{font-size:14px;color:#66667a}
 /* Desktop */
 @media(min-width:900px){
 html{padding:28px 0}
@@ -237,9 +140,6 @@ html{padding:28px 0}
 .les{min-height:240px}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .flash,.opts,.q,#wf,.listen,.row{max-width:560px;margin-left:auto;margin-right:auto}
-.row.left{margin-left:0}
-.stamps{grid-template-columns:repeat(6,minmax(0,1fr))}
-.route{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.route::before{display:none}
 }
 </style>
 </head>
@@ -310,67 +210,8 @@ const OLIVE=(x,y,r,s)=>`<svg class="leaf" style="left:${x};top:${y};transform:ro
 const HERO=`<svg class="heroart" viewBox="0 0 360 200" aria-hidden="true"><g opacity=".95"><g transform="translate(96 -8) scale(1.12)">${ART.colosseo}</g><g transform="translate(262 -4) scale(.9)">${ART.pisa}</g><g transform="translate(-6 10) scale(.8)">${ART.duomo}</g></g><path d="M0 150q90-26 180-8t180-6v64H0z" fill="#fdf7ee"/><g transform="translate(2 78) scale(1)">${ART.pasta}</g><g transform="translate(112 56) scale(1.18)">${ART.pizza}</g><g transform="translate(240 76) scale(1)">${ART.tiramisu}</g></svg>`;
 const WAVE=`<svg class="wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v22q-30 36-62 18t-56 6-64 14-60-18-58 4-60-10-40 0z" fill="#f7d5cd"/></svg>`;
 
-
-/* ---------- Story: Nonna Rosas Tiramisù-Reise ---------- */
-const C=[
-{city:'Venezia',who:'Marco, der Gondoliere',room:'Die angekettete Gondel',
- intro:[['Buongiorno! Io sono Marco.','Guten Tag! Ich bin Marco.'],['Come stai?','Wie geht es dir?'],['Nonna Rosa? Sì! Ho un messaggio per te.','Nonna Rosa? Ja! Ich habe eine Nachricht für dich.']],
- story:'Marco will dich zum Bahnhof rudern, aber jemand hat seine Gondel mit vier Schlössern an den Steg gekettet. Nonna Rosa hat ihm Hinweise dagelassen.',
- win:'Die Kette fällt ins Wasser, Marco lacht: «Bravissimo! Andiamo!»',rec:['300 g savoiardi','300 g Löffelbiskuits']},
-{city:'Limone sul Garda',who:'Giulia aus der Limonaia',room:'Das Zitronenhaus',
- intro:[['Ciao! Mi chiamo Giulia. Come ti chiami?','Hallo! Ich heisse Giulia. Wie heisst du?'],['Di dove sei?','Woher bist du?'],['Abito qui, a Limone.','Ich wohne hier, in Limone.']],
- story:'Giulia hat sich im alten Zitronenhaus am See eingeschlossen. Der Schlüssel liegt drinnen, die Rätsel hängen draussen an der Tür.',
- win:'Die Tür des Zitronenhauses springt auf. Giulia drückt dir einen Umschlag von Nonna Rosa in die Hand.',rec:['4 uova','4 Eier']},
-{city:'Verona',who:'Luca von der Arena',room:'Hinter der Bühne der Arena',
- intro:[['Hai fame? Hai sete?','Hast du Hunger? Hast du Durst?'],['Ho due biglietti per l\'Arena!','Ich habe zwei Tickets für die Arena!'],['Sei pronto? Sei pronta?','Bist du bereit?']],
- story:'Kurz vor der Oper fällt hinter der Bühne eine Tür ins Schloss. Ohne die richtigen Codes verpasst ihr die Vorstellung.',
- win:'Die Bühnentür öffnet sich gerade, als das Orchester zu spielen beginnt.',rec:['100 g zucchero','100 g Zucker']},
-{city:'Bologna',who:'Sofia aus der Gelateria',room:'Der Tresor der Gelateria',
- intro:[['Quanto costa un gelato?','Wie viel kostet ein Glace?'],['Costa tre euro.','Es kostet drei Euro.'],['Che numero? Il numero sette!','Welche Nummer? Die Nummer sieben!']],
- story:'Sofia hat Nonnas Rezeptteil im Tresor der Gelateria eingeschlossen und die Kombination vergessen. Zum Glück hat sie sich alles auf Italienisch notiert.',
- win:'Klick! Der Tresor geht auf, und Sofia spendiert dir ein Gelato al pistacchio.',rec:['500 g mascarpone','500 g Mascarpone']},
-{city:'Torino',who:'Paolo, der Barista',room:'Der Keller des Caffè',
- intro:[['Buongiorno! Un caffè?','Guten Morgen! Einen Espresso?'],['Vorrei un cappuccino e un cornetto, per favore.','Ich hätte gern einen Cappuccino und ein Gipfeli, bitte.'],['Il conto, per favore.','Die Rechnung, bitte.']],
- story:'Im historischen Caffè führt eine Treppe in den Keller, wo Paolo die alten Kaffeesäcke lagert. Nonnas Zettel liegt hinter einer schweren Holztür.',
- win:'Es duftet nach frisch geröstetem Kaffee. Paolo füllt dir eine Flasche starken Espresso ab.',rec:['300 ml caffè','300 ml kalter Espresso']},
-{city:'Firenze',who:'Zia Anna, Nonnas Schwester',room:'Die Familientruhe',
- intro:[['Sono la sorella di Nonna Rosa.','Ich bin die Schwester von Nonna Rosa.'],['Hai fratelli?','Hast du Geschwister?'],['La nostra famiglia è di Firenze.','Unsere Familie ist aus Florenz.']],
- story:'Zia Anna bewahrt die Familienfotos in einer alten Truhe auf. Das Schloss stammt noch vom Urgrossvater, und nur die Familie kennt die Lösung.',
- win:'In der Truhe liegt ein altes Foto von Nonna Rosa, und darunter der nächste Teil des Rezepts.',rec:['cacao amaro','ungesüsstes Kakaopulver']},
-{city:'Pisa',who:'Tommaso, der Turmführer',room:'Die Uhr im schiefen Turm',
- intro:[['Che ore sono?','Wie spät ist es?'],['Sono le tre. La visita è alle quattro.','Es ist drei Uhr. Die Führung ist um vier.'],['Ci vediamo domani?','Sehen wir uns morgen?']],
- story:'Oben im Turm ist die Uhr stehen geblieben, und die Tür nach unten lässt sich nur öffnen, wenn sie wieder läuft.',
- win:'Die Uhr tickt wieder und die Glocke läutet. Tommaso zeigt dir den Weg nach unten.',rec:['Eigelb mit Zucker schaumig schlagen','Schritt 1']},
-{city:'Roma',who:'Chiara mit ihrer Vespa',room:'Die Gassen von Trastevere',
- intro:[['Scusi, dov\'è il Colosseo?','Entschuldigung, wo ist das Kolosseum?'],['Vada dritto e giri a destra.','Gehen Sie geradeaus und biegen Sie rechts ab.'],['È lontano? No, è vicino!','Ist es weit? Nein, es ist nah!']],
- story:'Chiaras Vespa steht in einem Innenhof in Trastevere, und das Tor ist abgeschlossen. Die Hinweise kleben an den Hauswänden.',
- win:'Das Tor quietscht, die Vespa springt an, und ihr knattert am Kolosseum vorbei.',rec:['Mascarpone unterrühren','Schritt 2']},
-{city:'Napoli',who:'Gennaro, der Pizzaiolo',room:'Die Küche der Pizzeria',
- intro:[['Un tavolo per due, per favore.','Einen Tisch für zwei, bitte.'],['Cosa mi consiglia?','Was empfehlen Sie mir?'],['La pizza margherita! È buonissima.','Die Pizza Margherita! Sie ist ausgezeichnet.']],
- story:'Gennaro hat Nonnas Rezeptkarte im Vorratsraum versteckt, damit sie kein Mehl abbekommt. Nur wer bestellen kann, kommt in die Küche.',
- win:'Der Vorratsraum ist offen. Gennaro schiebt dir eine Margherita aus dem Holzofen hin.',rec:['Eiweiss steif schlagen und unterheben','Schritt 3']},
-{city:'Bari',who:'Lucia am Bahnhof',room:'Das Gepäckfach',
- intro:[['Un biglietto per Lecce, per favore.','Eine Fahrkarte nach Lecce, bitte.'],['Da quale binario parte?','Von welchem Gleis fährt er ab?'],['Il treno è in ritardo.','Der Zug hat Verspätung.']],
- story:'Nonna Rosa hat einen Umschlag in einem Gepäckfach am Bahnhof hinterlegt. Lucia hat den Schlüssel, aber das Fach hat zusätzlich ein Zahlenschloss.',
- win:'Das Fach geht auf. Zwischen Orecchiette-Packungen liegt Nonnas Umschlag.',rec:['Biskuits kurz in den Kaffee tauchen','Schritt 4']},
-{city:'Palermo',who:'Salvo vom Markt Ballarò',room:'Der Marktstand nach Feierabend',
- intro:[['Vorrei un chilo di pomodori.','Ich hätte gern ein Kilo Tomaten.'],['Altro?','Sonst noch etwas?'],['No, basta così, grazie.','Nein, das ist alles, danke.']],
- story:'Der Markt hat schon geschlossen, und Salvos Stand ist mit Rollläden verriegelt. Dahinter wartet der vorletzte Teil des Rezepts.',
- win:'Die Rollläden fahren hoch. Salvo packt dir noch Zitronen und Orangen für die Reise ein.',rec:['Schichten: Biskuits, Creme, Biskuits, Creme','Schritt 5']},
-{city:'Treviso',who:'Nonna Rosa',room:'Nonnas Rezeptschachtel',
- intro:[['Finalmente! Parli italiano!','Endlich! Du sprichst Italienisch!'],['Mangiamo insieme?','Essen wir zusammen?'],['Prima, l\'ultima prova.','Zuerst die letzte Prüfung.']],
- story:'Du bist bei Nonna Rosa in Treviso angekommen, der Heimat des Tiramisù. Die Rezeptschachtel hat vier Schlösser, und den letzten Schlüssel musst du dir verdienen.',
- win:'Nonna Rosa umarmt dich: «Brava! Bravo! Adesso facciamo il tiramisù insieme.»',rec:['6 Stunden kühlen, mit Kakao bestäuben','Schritt 6']}
-];
-const TART=['gondola','limoni','colosseo','gelato','caffe','duomo','pisa','vespa','pizza','pasta','mercato','tiramisu'];
-
 const app=document.getElementById('app'),stk=document.getElementById('streak'),tl=document.getElementById('toplabel');
-let cur=null,tab='lern',sess=null,filt='alle',htab='reise';
-S.trip=S.trip||{name:null,rooms:{}};
-const solved=i=>!!S.trip.rooms[i];
-const unlocked=i=>i===0||solved(i-1);
-const nextStop=()=>{const n=C.findIndex((c,i)=>!solved(i));return n<0?C.length:n};
-const nm=()=>S.trip.name||'Viaggiatore';
+let cur=null,tab='lern',sess=null,filt='alle';
 
 function top(label){tl.textContent=label;const n=streak();stk.innerHTML=n+'<small>'+(n===1?'Tag':'Tage')+'</small>';stk.title=n+(n===1?' Tag':' Tage')+' in Folge'}
 
@@ -380,65 +221,35 @@ function seenL(i){return items[i].some(x=>S.c[x.id])}
 function cardsHTML(){
   const idx=L.map((l,i)=>i).filter(i=>filt==='alle'||(filt==='neu'&&!seenL(i))||(filt==='dran'&&seenL(i)&&pct(i)<80)||(filt==='fertig'&&pct(i)>=80));
   if(!idx.length)return`<p class="empty">${filt==='fertig'?'Noch keine Lektion geschafft – forza!':'Hier ist gerade nichts.'}</p>`;
-  return idx.map(i=>{const l=L[i],p=pct(i);return`<button class="les ${LCOL(i)}" data-a="open" data-l="${i}" aria-label="Lektion ${i+1}: ${esc(l.t)}, ${p} Prozent">${svg(TART[i])}<small>${esc(C[i].city)} · ${p}%</small><h3>${esc(l.t)}</h3><div class="de">${esc(l.de)}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join('');
+  return idx.map(i=>{const l=L[i],p=pct(i);return`<button class="les ${LCOL(i)}" data-a="open" data-l="${i}" aria-label="Lektion ${i+1}: ${esc(l.t)}, ${p} Prozent">${svg(LART[i])}<small>Lektion ${i+1} · ${p}%</small><h3>${esc(l.t)}</h3><div class="de">${esc(l.de)}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join('');
 }
 
-const LOCK=(open)=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="currentColor" fill-opacity=".15"/>${open?'<path d="M8 10.5V7a4 4 0 0 1 7.6-1.8"/>':'<path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>'}<circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>`;
-const STAMP=(i,on)=>`<svg class="stamp ${on?'on':''}" viewBox="0 0 120 120" role="img" aria-label="Stempel ${esc(C[i].city)}${on?'':' (noch offen)'}" style="transform:rotate(${(i*37%17)-8}deg)"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="${on?'0':'5 6'}"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1.5"/><g transform="translate(32 24) scale(.47)" ${on?'':'opacity=".18" style="filter:grayscale(1)"'}>${ART[TART[i]]}</g><text x="60" y="96" text-anchor="middle" font-size="${C[i].city.length>9?10:13}" font-weight="700" fill="currentColor" font-family="Outfit,sans-serif" letter-spacing=".06em">${esc(C[i].city.toUpperCase())}</text></svg>`;
-
 function home(){
-  cur=null;sess=null;
-  if(S.trip.name===null)return letter();
-  top('Home');
-  const d=due().length,n=nextStop(),done=n>=C.length;
+  cur=null;sess=null;top('Home');
+  const d=due().length,learned=Object.values(S.c).filter(c=>c.b>=2).length,seen=Object.keys(S.c).length;
+  const nextL=Math.max(0,L.findIndex((l,i)=>known(i)<items[i].length*.8));
   app.innerHTML=`
   <section class="hero">
     ${OLIVE('-14px','60px',-10)}${OLIVE('calc(100% - 70px)','40px',100,.8)}
     <h1>Italiano<br>ogni giorno</h1>
-    <p>${done?'Du hast Nonna Rosas Rezept! Wiederhole weiter, damit nichts vergessen geht.':`Nonna Rosas Tiramisù-Rezept wartet in Treviso. Nächster Halt: <b>${esc(C[n].city)}</b>.`}</p>
-    ${d?'<button class="pill" data-a="review">Wiederholen ('+d+')</button>':(done?'<button class="pill" data-a="htab" data-h="pass">Rezept ansehen</button>':`<button class="pill" data-a="open" data-l="${n}">${Object.keys(S.trip.rooms).length?'Weiterreisen':'Andiamo!'}</button>`)}
+    <p>${d?`${d} Karten warten auf dich. Eine kurze Wiederholung, ideal für unterwegs.`:(seen?'Bravissimo! Alles wiederholt. Weiter mit einer neuen Lektion.':'Lerne Italienisch in kleinen Häppchen, jeden Tag ein bisschen.')}</p>
+    ${d?'<button class="pill" data-a="review">Wiederholen</button>':`<button class="pill" data-a="open" data-l="${nextL}">${seen?'Weiterlernen':'Iniziamo!'}</button>`}
     ${HERO}
   </section>
   <section class="sheet">
     <div class="handle"></div>
-    <h2 class="hi">Ciao, ${esc(nm())}!</h2>
-    <p class="hisub">${done?'Alle 12 Stempel gesammelt. Complimenti!':`Halt ${n+1} von 12: ${esc(C[n].city)}`}</p>
-    <div class="tabs" role="tablist">${[['reise','Reise'],['lektionen','Lektionen'],['pass','Reisepass']].map(([k,t])=>`<button role="tab" aria-selected="${k===htab}" data-a="htab" data-h="${k}">${t}</button>`).join('')}</div>
-    <div id="hv">${homeView()}</div>
+    <h2 class="hi">Ciao!</h2>
+    <p class="hisub">Was möchtest du heute lernen?</p>
+    <div class="tabs" role="tablist">${FILTERS.map(([k,n])=>`<button role="tab" aria-selected="${k===filt}" data-a="filt" data-f="${k}">${n}</button>`).join('')}</div>
+    <div class="car" id="car">${cardsHTML()}</div>
+    <div class="sechead"><h2 class="sec">Heute</h2><span>${d?d+' fällig':'alles erledigt'}</span></div>
+    <button class="item" data-a="${d?'review':'open'}" data-l="${nextL}"><span class="ico" style="background:#f6d3d0">${svg('tiramisu')}</span><span><b>${d?'Wiederholung':'Lektion '+(nextL+1)+': '+esc(L[nextL].t)}</b><span>${d?'Fällige Karten aus allen Lektionen. Ein paar Minuten reichen.':esc(L[nextL].de)+'. Lernen, dann mit Karten üben.'}</span></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="item" data-a="open" data-l="4" data-t="hoeren"><span class="ico" style="background:#dde9fb">${svg('caffe')}</span><span><b>Hörtraining al bar</b><span>Hör zu und erkenne, was bestellt wird.</span></span><span class="chev" aria-hidden="true">›</span></button>
+    <div class="sechead" style="margin-top:16px"><h2 class="sec">Dein Fortschritt</h2></div>
+    <div class="stats"><div class="stat"><b>${learned}</b><span>sicher gelernt</span></div><div class="stat"><b>${seen}</b><span>schon geübt</span></div><div class="stat"><b>${all.length}</b><span>Wörter &amp; Sätze</span></div></div>
     <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</p>
   </section>`;
   scrollTo(0,0);
-}
-function homeView(){return htab==='pass'?passHTML():htab==='lektionen'?lessonsHTML():tripHTML()}
-
-function tripHTML(){
-  const n=nextStop();
-  const nextCard=n<C.length?`<div class="next ${LCOL(n)}"><div class="nextart">${svg(TART[n])}</div><div><small>Nächster Halt · ${n+1}/12</small><h3>${esc(C[n].city)}</h3><p>${esc(C[n].who)} wartet auf dich. Lerne «${esc(L[n].t)}» und knacke danach den Escape Room <b>${esc(C[n].room)}</b>.</p><div class="row left"><button class="pill" data-a="open" data-l="${n}">Lernen</button><button class="pill ghost" data-a="open" data-l="${n}" data-t="escape">${LOCK(0)} Escape Room</button></div></div></div>`:'';
-  return nextCard+`<ol class="route">${C.map((c,i)=>{const st=solved(i)?'done':unlocked(i)?'now':'off';return`<li class="${st}"><button data-a="open" data-l="${i}" ${st==='off'?'':''}><span class="dot">${svg(TART[i])}</span><span class="rt"><b>${i+1}. ${esc(c.city)}</b><span>${esc(L[i].t)} · ${st==='done'?'Stempel erhalten':st==='now'?'Escape Room offen':'Escape Room gesperrt'}</span></span><span class="st">${st==='done'?'✓':LOCK(st==='now')}</span></button></li>`}).join('')}</ol>`;
-}
-function lessonsHTML(){
-  const d=due().length,nextL=Math.max(0,L.findIndex((l,i)=>known(i)<items[i].length*.8));
-  return `<div class="tabs sub" role="tablist">${FILTERS.map(([k,n])=>`<button role="tab" aria-selected="${k===filt}" data-a="filt" data-f="${k}">${n}</button>`).join('')}</div>
-    <div class="car" id="car">${cardsHTML()}</div>
-    <div class="sechead"><h2 class="sec">Heute</h2><span>${d?d+' fällig':'alles erledigt'}</span></div>
-    <button class="item" data-a="${d?'review':'open'}" data-l="${nextL}"><span class="ico" style="background:#f6d3d0">${svg('tiramisu')}</span><span><b>${d?'Wiederholung':'Lektion '+(nextL+1)+': '+esc(L[nextL].t)}</b><span>${d?'Fällige Karten aus allen Lektionen. Ein paar Minuten reichen.':esc(L[nextL].de)+'. Lernen, dann mit Karten üben.'}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
-}
-function passHTML(){
-  const learned=Object.values(S.c).filter(c=>c.b>=2).length,seen=Object.keys(S.c).length,got=C.filter((c,i)=>solved(i)).length;
-  return `<div class="passport"><div class="pphead"><div><small>Passaporto di viaggio</small><h3>${esc(nm())}</h3><span>${got} von 12 Stempeln</span></div><button class="pill ghost small" data-a="rename">Name ändern</button></div>
-  <div class="stamps">${C.map((c,i)=>STAMP(i,solved(i))).join('')}</div></div>
-  <div class="sechead"><h2 class="sec">Nonnas Rezept</h2><span>${got}/12 Teile</span></div>
-  <div class="recipe">${got>=12?'<p class="rtitle">Il tiramisù di Nonna Rosa</p>':''}<ul>${C.map((c,i)=>solved(i)?`<li><b>${esc(c.rec[0])}</b><span>${esc(c.rec[1])}${i>=6?'':''}</span></li>`:`<li class="miss"><b>? ? ?</b><span>Teil aus ${esc(c.city)}</span></li>`).join('')}</ul></div>
-  <div class="sechead" style="margin-top:16px"><h2 class="sec">Statistik</h2></div>
-  <div class="stats"><div class="stat"><b>${learned}</b><span>sicher gelernt</span></div><div class="stat"><b>${seen}</b><span>schon geübt</span></div><div class="stat"><b>${got}</b><span>Räume gelöst</span></div></div>`;
-}
-
-function letter(edit){
-  top('');
-  shell('Una lettera','Una lettera per te','von Nonna Rosa aus Treviso','tiramisu','#fbe8c3');
-  document.getElementById('tabs').innerHTML='';
-  pane().innerHTML=`<div class="letter"><p>Ciao!</p><p>Ich bin Nonna Rosa aus Treviso. Mein berühmtes Tiramisù-Rezept verrate ich nur jemandem, der Italienisch spricht.</p><p>Darum habe ich die Teile des Rezepts bei Freunden in ganz Italien versteckt, von Venedig bis Palermo. In jeder Stadt lernst du etwas Neues, und danach wartet ein <b>Escape Room</b>. Für jeden gelösten Raum bekommst du einen Stempel in deinen Reisepass und ein Stück vom Rezept.</p><p>Am Ende kommst du zu mir nach Treviso, und wir machen zusammen il tiramisù.</p><p class="sig">A presto,<br>Nonna Rosa</p></div>
-  <form id="nf" class="nameform"><label for="ni">Wie heisst du?</label><input class="inp" id="ni" maxlength="24" autocomplete="given-name" placeholder="Dein Vorname" value="${esc(S.trip.name||'')}"><button class="pill">${edit?'Speichern':'Andiamo!'}</button></form>`;
 }
 
 function shell(label,title,sub,art,bg){
@@ -449,119 +260,22 @@ function shell(label,title,sub,art,bg){
 
 function lesson(i,t){
   const fresh=cur!==i;cur=i;tab=t||'lern';const l=L[i];
-  if(fresh||!document.getElementById('pane'))shell('Halt '+(i+1)+' · '+C[i].city,l.t,C[i].city+' · '+l.de,TART[i],BANDBG[i%4]);
-  const tabs=[['lern','Lernen'],['karten','Karten'],['quiz','Quiz'],['hoeren','Hören'],['schreiben','Schreiben'],['escape','Escape']];
-  document.getElementById('tabs').innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}" ${k==='escape'?'class="esc"':''}>${k==='escape'?LOCK(solved(i)):''}${n}</button>`).join('')}</div>`;
-  const sel=document.querySelector('#tabs [aria-selected=true]');if(sel)sel.parentNode.scrollLeft=sel.offsetLeft-sel.parentNode.offsetWidth/2+sel.offsetWidth/2;
-  ({lern:learn,karten:()=>startCards(items[i]),quiz:()=>startQuiz(items[i],'quiz'),hoeren:()=>startQuiz(items[i],'hoeren'),schreiben:()=>startWrite(items[i]),escape:()=>roomIntro(i)})[tab]();
+  if(fresh||!document.getElementById('pane'))shell('Lektion '+(i+1),l.t,l.de,LART[i],BANDBG[i%4]);
+  const tabs=[['lern','Lernen'],['karten','Karten'],['quiz','Quiz'],['hoeren','Hören'],['schreiben','Schreiben']];
+  document.getElementById('tabs').innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}">${n}</button>`).join('')}</div>`;
+  ({lern:learn,karten:()=>startCards(items[i]),quiz:()=>startQuiz(items[i],'quiz'),hoeren:()=>startQuiz(items[i],'hoeren'),schreiben:()=>startWrite(items[i])})[tab]();
   if(fresh)scrollTo(0,0);
 }
 const pane=()=>document.getElementById('pane');
 
 function learn(){
-  const l=L[cur],it=items[cur],c=C[cur];
+  const l=L[cur],it=items[cur];
   const row=x=>`<div class="voc"><span class="it">${esc(x.it)}</span><span class="de">${esc(x.de)}</span><button class="spk" data-a="say" data-s="${esc(x.it)}" aria-label="Vorlesen: ${esc(x.it)}">${SPK}</button></div>`;
-  pane().innerHTML=`<div class="scene"><small>In ${esc(c.city)} triffst du ${esc(c.who)}</small>${c.intro.map(([a,b],k)=>`<div class="bub ${k%2?'me':''}"><button class="spk sm" data-a="say" data-s="${esc(a)}" aria-label="Vorlesen">${SPK}</button><span><b>${esc(a)}</b><span>${esc(b)}</span></span></div>`).join('')}</div>
-  <div class="sechead"><h2 class="sec">Wörter</h2><span>${l.v.length}</span></div>${it.slice(0,l.v.length).map(row).join('')}
+  pane().innerHTML=`<div class="sechead"><h2 class="sec">Wörter</h2><span>${l.v.length}</span></div>${it.slice(0,l.v.length).map(row).join('')}
   <div class="tip"><h3>${esc(l.g[0])}</h3><div>${l.g[1]}</div></div>
   <div class="sechead"><h2 class="sec">Sätze</h2><span>${it.length-l.v.length}</span></div>${it.slice(l.v.length).map(row).join('')}
   <div class="center"><button class="pill" data-a="tab" data-t="karten">Jetzt üben</button></div>`;
 }
-
-/* ---------- Escape Room ---------- */
-const ART_ART=['de','il','lo','la','i','le','gli','un','una'];
-function bare(s){let w=s.replace(/\(.*?\)/g,'').split('/')[0].trim().replace(/^l'/,'');const p=w.split(/\s+/);if(p.length===2&&ART_ART.includes(p[0]))w=p[1];return w}
-function mkRoom(i){
-  const it=items[i],voc=it.slice(0,L[i].v.length),ph=it.slice(L[i].v.length);
-  const uniq=a=>a.filter((x,k)=>a.findIndex(y=>y.de===x.de)===k);
-  // 1 code lock
-  const w3=shuf(uniq(voc)).slice(0,3);
-  const dis=shuf(uniq(all.filter(x=>!w3.some(w=>w.de===x.de)&&x.de.length<26))).slice(0,5);
-  const digs=shuf([1,2,3,4,5,6,7,8,9]).slice(0,8);
-  const table=[...w3,...dis].map((x,k)=>({de:x.de,n:digs[k]})).sort((a,b)=>a.n-b.n);
-  const code=w3.map((x,k)=>digs[k]).join('');
-  // 2 anagram
-  const cands=shuf(voc.map(x=>({w:bare(x.it),de:x.de})).filter(o=>/^[a-zàèéìòù]{4,10}$/.test(o.w)));
-  const an=cands[0]||{w:'ciao',de:'hallo'};
-  let letters=shuf(an.w.split(''));if(letters.join('')===an.w)letters=letters.reverse();
-  // 3 sentence
-  const sp=shuf(ph.filter(x=>{const n=x.it.split(/\s+/).length;return n>=3&&n<=7}))[0]||ph[0];
-  const words=sp.it.split(/\s+/);
-  // 4 listen
-  const lx=shuf(it.filter(x=>x.id!==sp.id))[0];
-  const lopts=shuf([lx,...shuf(it.filter(y=>y.id!==lx.id&&y.it!==lx.it)).slice(0,3)]);
-  return[
-    {k:'code',title:'Das Zahlenschloss',hint:`Die erste Ziffer ist ${code[0]}.`,w3,table,code,inp:''},
-    {k:'ana',title:'Das Buchstabenschloss',hint:`Das Wort beginnt mit «${an.w[0].toUpperCase()}».`,word:an.w,de:an.de,tiles:letters,used:[]},
-    {k:'sen',title:'Die Geheimbotschaft',hint:`Der Satz beginnt mit «${words[0]}».`,target:sp.it,de:sp.de,tiles:shuf(words.map((w,k)=>({w,k}))),used:[]},
-    {k:'lis',title:'Das Flüsterschloss',hint:`Es bedeutet: «${lx.de}».`,x:lx,opts:lopts,wrong:[]}
-  ];
-}
-function roomIntro(i){
-  const el=pane(),c=C[i];
-  if(!unlocked(i)){el.innerHTML=`<div class="room locked"><div class="padbig">${LOCK(0)}</div><h2>${esc(c.room)}</h2><p>Dieser Raum ist noch verschlossen. Löse zuerst den Escape Room in <b>${esc(C[i-1].city)}</b>.</p><div class="center"><button class="pill" data-a="open" data-l="${i-1}" data-t="escape">Nach ${esc(C[i-1].city)}</button></div></div>`;return}
-  const r=S.trip.rooms[i];
-  el.innerHTML=`<div class="room"><small class="kicker">Escape Room · ${esc(c.city)}</small><h2>${esc(c.room)}</h2><p>${esc(c.story)}</p>
-  <div class="locks">${[0,1,2,3].map(k=>`<span class="lk ${r?'open':''}">${LOCK(!!r)}</span>`).join('')}</div>
-  ${r?`<p class="fb ok">Schon gelöst in ${fmt(r.t)}${r.h?` mit ${r.h} ${r.h===1?'Tipp':'Tipps'}`:' ohne Tipps'}.</p>`:'<p class="small">Vier Schlösser, vier Rätsel. Alles, was du brauchst, steht in dieser Lektion. Tipps gibt es, wenn du feststeckst.</p>'}
-  <div class="center"><button class="pill" data-a="rstart">${r?'Nochmal spielen':'Raum betreten'}</button></div></div>`;
-}
-const fmt=s=>{const m=Math.floor(s/60),x=s%60;return(m?m+' Min. ':'')+x+' Sek.'};
-function startRoom(i){sess={k:'room',i,P:mkRoom(i),step:0,hints:0,t0:Date.now(),shown:{},msg:''};room()}
-function room(){
-  const s=sess,el=pane(),p=s.P[s.step];
-  const head=`<div class="locks mini">${s.P.map((q,k)=>`<span class="lk ${k<s.step?'open':k===s.step?'cur':''}">${LOCK(k<s.step)}</span>`).join('')}</div><h2 class="rt2">${s.step+1}. ${esc(p.title)}</h2>`;
-  const hintBtn=s.shown[s.step]?`<p class="hintbox">Tipp: ${esc(p.hint)}</p>`:`<button class="hint" data-a="rhint">Tipp anzeigen</button>`;
-  let body='';
-  if(p.k==='code'){
-    body=`<p class="small">Auf einem Zettel stehen drei italienische Wörter. Auf der Tür hängt eine Liste mit Zahlen. Finde die Zahl zu jedem Wort, in der richtigen Reihenfolge.</p>
-    <div class="paper"><b>Il codice:</b><ol>${p.w3.map(x=>`<li>${esc(x.it)}</li>`).join('')}</ol></div>
-    <div class="cipher">${p.table.map(t=>`<div><b>${t.n}</b><span>${esc(t.de)}</span></div>`).join('')}</div>
-    <div class="codebox ${s.msg==='no'?'shake':''}" aria-live="polite">${[0,1,2].map(k=>`<span>${p.inp[k]||''}</span>`).join('')}</div>
-    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="rkey" data-n="${n}">${n}</button>`).join('')}<button data-a="rdel" aria-label="Löschen" class="del">⌫</button></div>`;
-  }else if(p.k==='ana'){
-    body=`<p class="small">Die Buchstaben auf dem Schloss sind durcheinander. Bilde das italienische Wort für:</p><p class="clue">«${esc(p.de)}»</p>
-    <div class="slots ${s.msg==='no'?'shake':''}">${p.word.split('').map((c,k)=>`<span>${p.used[k]!==undefined?esc(p.tiles[p.used[k]]):''}</span>`).join('')}</div>
-    <div class="tiles">${p.tiles.map((c,k)=>`<button data-a="rtile" data-k="${k}" ${p.used.includes(k)?'disabled':''}>${esc(c)}</button>`).join('')}<button data-a="rback" class="del" aria-label="Letzten Buchstaben entfernen">⌫</button></div>`;
-  }else if(p.k==='sen'){
-    body=`<p class="small">Eine zerrissene Nachricht. Lege die Wörter in die richtige Reihenfolge. Auf Deutsch heisst sie:</p><p class="clue">«${esc(p.de)}»</p>
-    <div class="sentence ${s.msg==='no'?'shake':''}">${p.used.map(k=>`<span>${esc(p.tiles[k].w)}</span>`).join(' ')||'<i>Tippe die Wörter an …</i>'}</div>
-    <div class="tiles words">${p.tiles.map((t,k)=>`<button data-a="rword" data-k="${k}" ${p.used.includes(k)?'disabled':''}>${esc(t.w)}</button>`).join('')}<button data-a="rwback" class="del" aria-label="Letztes Wort entfernen">⌫</button></div>`;
-  }else{
-    body=`<p class="small">Hinter der Tür flüstert jemand ein Wort. Welches ist es?</p><div class="listen"><button class="pill" data-a="say" data-s="${esc(p.x.it)}">${SPK} Anhören</button></div>
-    <div class="opts">${p.opts.map((o,k)=>`<button data-a="rlis" data-k="${k}" class="${p.wrong.includes(k)?'w':''}" ${p.wrong.includes(k)?'disabled':''}>${esc(o.it)}</button>`).join('')}</div>`;
-  }
-  el.innerHTML=`<div class="room play">${head}${body}${s.msg==='no'?'<p class="fb no">Das Schloss bleibt zu. Versuch es nochmal!</p>':''}${hintBtn}</div>`;
-  s.msg='';
-  if(p.k==='lis'&&!p.played){p.played=1;say(p.x.it)}
-}
-function lockOpened(){
-  const s=sess;s.step++;
-  if(s.step<s.P.length){const el=pane();el.innerHTML=`<div class="room"><div class="padbig open">${LOCK(1)}</div><h2>Schloss ${s.step} ist offen!</h2><p>Noch ${s.P.length-s.step} ${s.P.length-s.step===1?'Schloss':'Schlösser'}.</p><div class="center"><button class="pill" data-a="rnext">Weiter</button></div></div>`;return}
-  const i=s.i,t=Math.round((Date.now()-s.t0)/1000),first=!solved(i);
-  const prev=S.trip.rooms[i];if(!prev||t<prev.t)S.trip.rooms[i]={t,h:s.hints,d:today()};mark();save();sess=null;
-  const n=i+1;
-  pane().innerHTML=`<div class="room win"><small class="kicker">Escape Room gelöst</small><h2>${esc(C[i].room)}</h2><p>${esc(C[i].win)}</p>${STAMP(i,true)}
-  <div class="reward"><small>Neues Stück von Nonnas Rezept</small><b>${esc(C[i].rec[0])}</b><span>${esc(C[i].rec[1])}</span></div>
-  <p class="small">Zeit: ${fmt(t)} · ${s.hints?s.hints+(s.hints===1?' Tipp':' Tipps'):'ohne Tipps'}</p>
-  <div class="row">${n<C.length?`<button class="pill" data-a="open" data-l="${n}">Weiter nach ${esc(C[n].city)}</button>`:'<button class="pill" data-a="htab" data-h="pass">Das ganze Rezept ansehen</button>'}<button class="pill ghost" data-a="home">Zur Übersicht</button></div></div>`;
-  document.querySelector('.tabs .esc')&&(document.querySelector('.tabs .esc').innerHTML=LOCK(1)+'Escape');
-}
-function roomClick(a,b){
-  const s=sess;if(!s||s.k!=='room')return false;const p=s.P[s.step];
-  if(a==='rhint'){if(!s.shown[s.step]){s.shown[s.step]=1;s.hints++}room()}
-  else if(a==='rkey'){if(p.inp.length<3)p.inp+=b.dataset.n;if(p.inp.length===3){if(p.inp===p.code)return lockOpened(),true;s.msg='no';p.inp=''}room()}
-  else if(a==='rdel'){p.inp=p.inp.slice(0,-1);room()}
-  else if(a==='rtile'){p.used.push(+b.dataset.k);if(p.used.length===p.word.length){if(p.used.map(k=>p.tiles[k]).join('')===p.word)return lockOpened(),true;s.msg='no';p.used=[]}room()}
-  else if(a==='rback'){p.used.pop();room()}
-  else if(a==='rword'){p.used.push(+b.dataset.k);if(p.used.length===p.tiles.length){if(p.used.map(k=>p.tiles[k].w).join(' ')===p.target)return lockOpened(),true;s.msg='no';p.used=[]}room()}
-  else if(a==='rwback'){p.used.pop();room()}
-  else if(a==='rlis'){const k=+b.dataset.k;if(p.opts[k].id===p.x.id)return lockOpened(),true;p.wrong.push(k);s.msg='no';room();say(p.x.it)}
-  else if(a==='rnext')room();
-  else return false;
-  return true;
-}
-
 
 function startCards(list){sess={k:'cards',q:shuf(list),i:0,ok:0,flip:false,dir:Math.random()<.5};cards()}
 function cards(){
@@ -611,10 +325,6 @@ function review(){cur=null;shell('Übersicht','Wiederholung','Fällige Karten au
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=sess;
-  if(roomClick(a,b))return;
-  if(a==='rstart'){startRoom(cur);return}
-  if(a==='rename'){letter(true);return}
-  if(a==='htab'){htab=b.dataset.h;const hv=document.getElementById('hv');if(!hv){home();return}hv.innerHTML=homeView();b.parentNode.querySelectorAll('button').forEach(t=>t.setAttribute('aria-selected',t===b));return}
   if(a==='home')home();
   else if(a==='open'){cur=null;lesson(+b.dataset.l,b.dataset.t)}
   else if(a==='filt'){filt=b.dataset.f;b.parentNode.querySelectorAll('button').forEach(t=>t.setAttribute('aria-selected',t===b));const c=document.getElementById('car');c.innerHTML=cardsHTML();c.scrollLeft=0}
@@ -630,7 +340,6 @@ document.addEventListener('click',e=>{
   else if(a==='wnext'){s.i++;s.res=null;s.val='';write()}
 });
 document.addEventListener('submit',e=>{
-  if(e.target.id==='nf'){e.preventDefault();S.trip.name=document.getElementById('ni').value.trim().slice(0,24);save();htab='reise';home();return}
   if(e.target.id!=='wf')return;e.preventDefault();const s=sess,x=s.q[s.i],v=document.getElementById('wi').value;
   const opts=x.it.split('/').map(norm);const ok=opts.includes(norm(v))||norm(v)===norm(x.it);
   s.res=ok?'ok':'no';s.val=v;if(ok)s.ok++;grade(x,ok);write();say(x.it);
