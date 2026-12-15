@@ -8,13 +8,13 @@
 <meta name="claude:search" content="Eine mobile Lern-App für Italienisch auf Anfängerniveau (A1) mit 12 Lektionen. Man lernt Vokabeln und Sätze mit Karteikarten und Wiederholung in Abständen, löst Quizfragen, übt Schreiben und Hören mit Sprachausgabe. Weiche Pastelltöne in Rosa und Creme, dunkelblaue runde Überschriften, orange Pillen-Buttons und flache Illustrationen von Pizza, Pasta, Tiramisu und italienischen Sehenswürdigkeiten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--cream:#fdf7ee;--pink:#f7d5cd;--pinkd:#eeb3a6;--navy:#1b2247;--ink:#2b3050;--mute:#8a8ca0;--orange:#e06a3b;--oranged:#c9552a;--blue:#dde9fb;--sage:#dbe6d4;--butter:#fbe8c3;--rose:#f6d3d0;--ok:#3f8f62;--bad:#d24a3a;--white:#fffdf9}
 *{box-sizing:border-box;min-width:0}
 html{background:#efe6dc}
-body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:900;color:var(--navy);line-height:1.08;margin:0;letter-spacing:-.01em}
+body{margin:0;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;color:var(--navy);line-height:1.08;margin:0;letter-spacing:-.015em}
 button{font:inherit;cursor:pointer;min-height:44px;border:0;color:inherit;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 input{font:inherit;font-size:16px}
@@ -25,14 +25,14 @@ input{font:inherit;font-size:16px}
 .top{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
 .homebtn{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);padding:0 6px 0 0}
 .homebtn svg{width:24px;height:24px}
-.streak{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:18px;line-height:1;box-shadow:0 0 0 4px rgba(255,255,255,.6)}
+.streak{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:18px;line-height:1;box-shadow:0 0 0 4px rgba(255,255,255,.6)}
 .streak small{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:-6px}
 
 /* Hero (home) */
 .hero{background:var(--pink);position:relative;padding:84px 26px 0;text-align:center}
 .hero h1{font-size:clamp(40px,12vw,58px)}
 .hero p{max-width:320px;margin:14px auto 0;font-size:15px;color:#5b5670}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;font-size:17px;padding:0 30px;min-height:50px;border-radius:999px;box-shadow:0 6px 0 var(--oranged)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;font-weight:600;font-size:17px;padding:0 30px;min-height:50px;border-radius:999px;box-shadow:0 6px 0 var(--oranged)}
 .pill:active{transform:translateY(3px);box-shadow:0 3px 0 var(--oranged)}
 .pill.ghost{background:var(--white);color:var(--navy);box-shadow:0 6px 0 #e9dccd}
 .hero .pill{margin:24px 0 0;position:relative;z-index:2}
@@ -50,7 +50,7 @@ input{font:inherit;font-size:16px}
 .tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 14px;padding:0 22px 4px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;padding:0;font-size:17px;color:#a3a3b2;position:relative;font-weight:600;min-height:44px}
-.tabs button[aria-selected=true]{color:var(--navy);font-weight:800}
+.tabs button[aria-selected=true]{color:var(--navy);font-weight:600}
 .tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--orange)}
 
 /* Lesson carousel */
@@ -59,7 +59,7 @@ input{font:inherit;font-size:16px}
 .les{flex:0 0 168px;scroll-snap-align:start;border-radius:28px;padding:16px 14px 16px;text-align:left;display:flex;flex-direction:column;min-height:250px;box-shadow:0 14px 22px -14px rgba(27,34,71,.35);transition:transform .2s}
 .les:hover{transform:translateY(-3px)}
 .les svg{width:100%;height:120px;margin:4px 0 8px}
-.les small{font-size:12px;font-weight:800;color:rgba(27,34,71,.55);letter-spacing:.04em;text-transform:uppercase}
+.les small{font-size:12px;font-weight:600;color:rgba(27,34,71,.55);letter-spacing:.04em;text-transform:uppercase}
 .les h3{font-size:19px;margin:2px 0}
 .les .de{font-size:13px;color:#5b5670;line-height:1.35}
 .bar{height:6px;background:rgba(255,255,255,.7);border-radius:9px;margin-top:auto;overflow:hidden}
@@ -75,12 +75,12 @@ input{font:inherit;font-size:16px}
 .item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 0}
 .ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;box-shadow:0 10px 16px -10px rgba(27,34,71,.4)}
 .ico svg{width:48px;height:48px}
-.item b{display:block;color:var(--navy);font-weight:800;font-size:16px}
+.item b{display:block;color:var(--navy);font-weight:600;font-size:16px}
 .item span{display:block;font-size:13px;color:#77778a;line-height:1.4}
-.item .chev{color:var(--mute);font-weight:800;font-size:20px}
+.item .chev{color:var(--mute);font-weight:600;font-size:20px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 10px}
 .stat{background:var(--white);border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 8px 16px -12px rgba(27,34,71,.35)}
-.stat b{display:block;font-weight:900;font-size:26px;color:var(--navy)}
+.stat b{display:block;font-weight:700;font-size:26px;color:var(--navy)}
 .stat span{font-size:12px;color:var(--mute);line-height:1.25;display:block}
 .note{font-size:12px;color:var(--mute);margin-top:22px;text-align:center}
 
@@ -93,7 +93,7 @@ input{font:inherit;font-size:16px}
 
 /* Learn */
 .voc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:10px;align-items:center;padding:12px 14px;background:var(--white);border-radius:18px;margin-bottom:8px;box-shadow:0 6px 12px -10px rgba(27,34,71,.35)}
-.voc .it{font-weight:800;color:var(--navy)}
+.voc .it{font-weight:600;color:var(--navy)}
 .voc .de{color:#6d6c80;font-size:15px}
 .spk{width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--oranged);display:grid;place-items:center;padding:0}
 .tip{background:var(--butter);border-radius:24px;padding:16px 18px;margin:18px 0}
@@ -104,7 +104,7 @@ input{font:inherit;font-size:16px}
 /* Practice */
 .prog{color:var(--mute);font-size:14px;font-weight:700;text-align:center}
 .flash{margin:12px 0 18px}
-.fc{border-radius:32px;min-height:250px;display:grid;place-items:center;text-align:center;padding:26px;width:100%;font-size:clamp(26px,8vw,38px);font-weight:900;color:var(--navy);line-height:1.15;box-shadow:0 18px 26px -18px rgba(27,34,71,.45)}
+.fc{border-radius:32px;min-height:250px;display:grid;place-items:center;text-align:center;padding:26px;width:100%;font-size:clamp(26px,8vw,38px);font-weight:700;color:var(--navy);line-height:1.15;box-shadow:0 18px 26px -18px rgba(27,34,71,.45)}
 .fc small{display:block;font-size:14px;font-weight:700;color:#6d6c80;margin-top:12px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
 .row .pill{flex:1 1 130px}
@@ -116,10 +116,10 @@ input{font:inherit;font-size:16px}
 .opts button.w{border-color:var(--bad);background:#fbe3df}
 .listen{display:flex;justify-content:center;margin:16px 0 0}
 .inp{width:100%;padding:12px 18px;border-radius:999px;border:2px solid #eadfd3;background:var(--white);color:var(--navy);min-height:52px;font-weight:700}
-.fb{margin:14px 0;font-weight:800;text-align:center}
+.fb{margin:14px 0;font-weight:600;text-align:center}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
-.acc button{background:var(--white);color:var(--navy);width:44px;border-radius:50%;font-weight:800;box-shadow:0 4px 10px -8px rgba(27,34,71,.5)}
+.acc button{background:var(--white);color:var(--navy);width:44px;border-radius:50%;font-weight:600;box-shadow:0 4px 10px -8px rgba(27,34,71,.5)}
 .done{text-align:center;padding:10px 10px 20px}
 .done svg{width:160px;height:160px}
 .done h2{font-size:34px;margin-bottom:6px}
