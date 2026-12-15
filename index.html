@@ -2,97 +2,134 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Italiano ogni giorno</title>
-<meta name="claude:search" content="Eine mobile Lern-App für Italienisch auf Anfängerniveau (A1) mit 12 Lektionen. Man lernt Vokabeln und Sätze mit Karteikarten und Wiederholung in Abständen, löst Quizfragen, übt Schreiben und Hören mit Sprachausgabe. Kräftiges Tomatenrot und Zitronengelb auf weissem Grund, ähnlich einer Vokabeltrainer- oder Sprachlern-App.">
+<meta name="theme-color" content="#f7d5cd">
+<meta name="claude:search" content="Eine mobile Lern-App für Italienisch auf Anfängerniveau (A1) mit 12 Lektionen. Man lernt Vokabeln und Sätze mit Karteikarten und Wiederholung in Abständen, löst Quizfragen, übt Schreiben und Hören mit Sprachausgabe. Weiche Pastelltöne in Rosa und Creme, dunkelblaue runde Überschriften, orange Pillen-Buttons und flache Illustrationen von Pizza, Pasta, Tiramisu und italienischen Sehenswürdigkeiten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f0c);--ink:light-dark(#1d1714,#fbefe9);--mute:light-dark(#6b5d56,#c4aea4);--red:#d6301e;--redd:light-dark(#b22412,#ff5a43);--sun:#ffd23f;--card:light-dark(#fff4ef,#2a1814);--line:light-dark(#f0d9cf,#3d2620);--ok:light-dark(#1d7a46,#5fd393)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--cream:#fdf7ee;--pink:#f7d5cd;--pinkd:#eeb3a6;--navy:#1b2247;--ink:#2b3050;--mute:#8a8ca0;--orange:#e06a3b;--oranged:#c9552a;--blue:#dde9fb;--sage:#dbe6d4;--butter:#fbe8c3;--rose:#f6d3d0;--ok:#3f8f62;--bad:#d24a3a;--white:#fffdf9}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
-button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+html{background:#efe6dc}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:900;color:var(--navy);line-height:1.08;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;min-height:44px;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 input{font:inherit;font-size:16px}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(27,34,71,.08)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Top bar */
+.top{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
+.homebtn{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);padding:0 6px 0 0}
+.homebtn svg{width:24px;height:24px}
+.streak{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:18px;line-height:1;box-shadow:0 0 0 4px rgba(255,255,255,.6)}
+.streak small{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:-6px}
+
+/* Hero (home) */
+.hero{background:var(--pink);position:relative;padding:84px 26px 0;text-align:center}
+.hero h1{font-size:clamp(40px,12vw,58px)}
+.hero p{max-width:320px;margin:14px auto 0;font-size:15px;color:#5b5670}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#fff;font-weight:800;font-size:17px;padding:0 30px;min-height:50px;border-radius:999px;box-shadow:0 6px 0 var(--oranged)}
+.pill:active{transform:translateY(3px);box-shadow:0 3px 0 var(--oranged)}
+.pill.ghost{background:var(--white);color:var(--navy);box-shadow:0 6px 0 #e9dccd}
+.hero .pill{margin:24px 0 0;position:relative;z-index:2}
+.wave{display:block;width:100%;height:auto;margin-top:-1px}
+.heroart{display:block;width:calc(100% + 52px);margin:8px -26px -2px;position:relative;z-index:1}
+.leaf{position:absolute;pointer-events:none}
+
+/* Sheet */
+.sheet{background:var(--cream);border-radius:34px 34px 0 0;position:relative;z-index:2;padding:14px 22px 50px}
+.handle{width:46px;height:5px;border-radius:9px;background:#d8cfc6;margin:0 auto 18px}
+.hi{font-size:30px}
+.hisub{margin:2px 0 18px;font-size:17px;color:var(--ink)}
+
+/* Tabs with dot */
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 14px;padding:0 22px 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:0;font-size:17px;color:#a3a3b2;position:relative;font-weight:600;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--navy);font-weight:800}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--orange)}
+
+/* Lesson carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;margin:0 -22px;padding:6px 22px 26px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.les{flex:0 0 168px;scroll-snap-align:start;border-radius:28px;padding:16px 14px 16px;text-align:left;display:flex;flex-direction:column;min-height:250px;box-shadow:0 14px 22px -14px rgba(27,34,71,.35);transition:transform .2s}
+.les:hover{transform:translateY(-3px)}
+.les svg{width:100%;height:120px;margin:4px 0 8px}
+.les small{font-size:12px;font-weight:800;color:rgba(27,34,71,.55);letter-spacing:.04em;text-transform:uppercase}
+.les h3{font-size:19px;margin:2px 0}
+.les .de{font-size:13px;color:#5b5670;line-height:1.35}
+.bar{height:6px;background:rgba(255,255,255,.7);border-radius:9px;margin-top:auto;overflow:hidden}
+.les .bar{margin-top:12px}
+.bar i{display:block;height:100%;background:var(--orange);border-radius:9px}
+.c0{background:var(--blue)}.c1{background:var(--rose)}.c2{background:var(--sage)}.c3{background:var(--butter)}
+.empty{padding:30px 0;color:var(--mute)}
+
+/* Section + list rows */
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px}
+.sec{font-size:22px}
+.sechead span{font-size:13px;color:var(--mute)}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 0}
+.ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;box-shadow:0 10px 16px -10px rgba(27,34,71,.4)}
+.ico svg{width:48px;height:48px}
+.item b{display:block;color:var(--navy);font-weight:800;font-size:16px}
+.item span{display:block;font-size:13px;color:#77778a;line-height:1.4}
+.item .chev{color:var(--mute);font-weight:800;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+.stat{background:var(--white);border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 8px 16px -12px rgba(27,34,71,.35)}
+.stat b{display:block;font-weight:900;font-size:26px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--mute);line-height:1.25;display:block}
+.note{font-size:12px;color:var(--mute);margin-top:22px;text-align:center}
+
+/* Lesson band */
+.band{position:relative;padding:76px 22px 44px;min-height:250px;display:grid;place-items:center}
+.band svg.art{width:190px;height:190px;position:relative;z-index:1}
+.band + .sheet{margin-top:-34px}
+.lt{font-size:30px}
+.ls{margin:2px 0 16px;font-size:16px}
+
+/* Learn */
+.voc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:10px;align-items:center;padding:12px 14px;background:var(--white);border-radius:18px;margin-bottom:8px;box-shadow:0 6px 12px -10px rgba(27,34,71,.35)}
+.voc .it{font-weight:800;color:var(--navy)}
+.voc .de{color:#6d6c80;font-size:15px}
+.spk{width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--oranged);display:grid;place-items:center;padding:0}
+.tip{background:var(--butter);border-radius:24px;padding:16px 18px;margin:18px 0}
+.tip h3{font-size:17px;margin-bottom:6px}
+.tip b{color:var(--navy)}
+.center{display:flex;justify-content:center;margin-top:22px}
+
+/* Practice */
+.prog{color:var(--mute);font-size:14px;font-weight:700;text-align:center}
+.flash{margin:12px 0 18px}
+.fc{border-radius:32px;min-height:250px;display:grid;place-items:center;text-align:center;padding:26px;width:100%;font-size:clamp(26px,8vw,38px);font-weight:900;color:var(--navy);line-height:1.15;box-shadow:0 18px 26px -18px rgba(27,34,71,.45)}
+.fc small{display:block;font-size:14px;font-weight:700;color:#6d6c80;margin-top:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.row .pill{flex:1 1 130px}
+.good{background:var(--ok);box-shadow:0 6px 0 #2f6e4b}
+.q{font-size:clamp(26px,7vw,34px);margin:10px 0 6px;text-align:center}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{background:var(--white);color:var(--navy);text-align:left;padding:12px 18px;font-weight:700;border-radius:18px;border:2px solid transparent;box-shadow:0 6px 12px -10px rgba(27,34,71,.35)}
+.opts button.r{border-color:var(--ok);background:#e3f1e7}
+.opts button.w{border-color:var(--bad);background:#fbe3df}
+.listen{display:flex;justify-content:center;margin:16px 0 0}
+.inp{width:100%;padding:12px 18px;border-radius:999px;border:2px solid #eadfd3;background:var(--white);color:var(--navy);min-height:52px;font-weight:700}
+.fb{margin:14px 0;font-weight:800;text-align:center}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.acc button{background:var(--white);color:var(--navy);width:44px;border-radius:50%;font-weight:800;box-shadow:0 4px 10px -8px rgba(27,34,71,.5)}
+.done{text-align:center;padding:10px 10px 20px}
+.done svg{width:160px;height:160px}
+.done h2{font-size:34px;margin-bottom:6px}
 </style>
 </head>
 <body>
-
-<style>
-header{background:var(--red);color:#fff;padding:18px 0 22px}
-header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}
-header h1{font-size:clamp(26px,6vw,40px)}
-header p{margin:2px 0 0;opacity:.9;font-size:14px}
-.streak{background:var(--sun);color:#1d1714;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
-.back{background:rgba(255,255,255,.18);color:#fff;padding:0 14px;font-weight:600}
-</style>
-<header><div class="wrap">
-  <div><h1 id="htitle">Italiano ogni giorno</h1><p id="hsub">Dein täglicher Begleiter zum Buch</p></div>
-  <div id="hright"><span class="streak" id="streak">0 Tage in Folge</span></div>
-</div></header>
-
-<style>
-main{padding:20px 0 60px}
-.hero{background:var(--sun);color:#1d1714;border-radius:22px;padding:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.hero h2{font-size:clamp(28px,7vw,46px)}
-.hero p{margin:6px 0 0}
-.big{background:var(--red);color:#fff;font-weight:700;padding:0 22px;font-size:17px}
-.big:disabled{opacity:.45;cursor:default}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 26px}
-.stat{background:var(--card);border-radius:16px;padding:12px}
-.stat b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:28px;color:var(--redd)}
-.stat span{font-size:13px;color:var(--mute)}
-.sec{font-size:22px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
-.les{background:var(--card);color:var(--ink);text-align:left;padding:14px 16px;border-radius:16px;display:block;width:100%;border:2px solid transparent}
-.les:hover{border-color:var(--red)}
-.les small{color:var(--mute);font-weight:600}
-.les h3{font-size:19px;margin:4px 0 2px}
-.les .de{color:var(--mute);font-size:14px}
-.bar{height:8px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
-.note{font-size:13px;color:var(--mute);margin-top:22px}
-@media(max-width:520px){.hero{grid-template-columns:1fr}.big{width:100%}}
-</style>
-<main class="wrap" id="app"></main>
-
-<style>
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
-.tabs button{background:var(--card);color:var(--ink);padding:0 16px;font-weight:600;flex:none}
-.tabs button[aria-selected=true]{background:var(--red);color:#fff}
-.voc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.voc .it{font-weight:700}
-.voc .de{color:var(--mute)}
-.spk{background:var(--card);color:var(--redd);width:44px;padding:0;display:grid;place-items:center}
-.tip{background:var(--card);border-left:6px solid var(--sun);border-radius:12px;padding:14px 16px;margin:18px 0}
-.tip h3{font-size:17px;margin-bottom:6px}
-.flash{perspective:1000px;margin:10px 0 16px}
-.fc{background:var(--red);color:#fff;border-radius:22px;min-height:240px;display:grid;place-items:center;text-align:center;padding:24px;width:100%;font-size:clamp(26px,7vw,40px);font-family:"Archivo Black",sans-serif;line-height:1.15}
-.fc.back{background:var(--sun);color:#1d1714}
-.fc small{display:block;font:600 14px Inter,sans-serif;opacity:.8;margin-top:10px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1 1 140px;font-weight:700}
-.again{background:var(--card);color:var(--ink)}
-.good{background:var(--ok);color:#fff}
-.q{font-size:clamp(24px,6vw,34px);margin:8px 0 16px}
-.opts{display:grid;gap:10px}
-.opts button{background:var(--card);color:var(--ink);text-align:left;padding:10px 16px;font-weight:600;border:2px solid transparent}
-.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
-.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--card))}
-.prog{color:var(--mute);font-size:14px;font-weight:600}
-.inp{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
-.fb{margin:12px 0;font-weight:600}
-.fb.ok{color:var(--ok)}.fb.no{color:var(--redd)}
-.done{text-align:center;padding:30px 10px}
-.done h2{font-size:34px;color:var(--redd);margin-bottom:8px}
-.acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.acc button{background:var(--card);color:var(--ink);min-width:44px;font-weight:700}
-</style>
-
+<div class="app">
+<div class="top"><button class="homebtn" data-a="home" aria-label="Zur Übersicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/></svg><span id="toplabel">Home</span></button><span class="streak" id="streak" title="Tage in Folge">0<small>Tage</small></span></div>
+<main id="app"></main>
+</div>
 <script>
 {
 const L=[
@@ -131,92 +168,148 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='it-IT';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
-const app=document.getElementById('app'),ht=document.getElementById('htitle'),hs=document.getElementById('hsub'),hr=document.getElementById('hright');
-let cur=null,tab='lern',sess=null;
+/* ---------- Flat illustrations (all 120×120) ---------- */
+const ART={
+pizza:`<ellipse cx="60" cy="104" rx="42" ry="7" fill="#1b2247" opacity=".08"/><circle cx="60" cy="60" r="44" fill="#e7a55a"/><circle cx="60" cy="60" r="37" fill="#f5d071"/><path d="M60 23v74M23 60h74M34 34l52 52M86 34 34 86" stroke="#e7a55a" stroke-width="2"/><g fill="#d9553b"><circle cx="45" cy="44" r="7"/><circle cx="76" cy="46" r="7"/><circle cx="60" cy="66" r="7"/><circle cx="40" cy="74" r="6"/><circle cx="80" cy="76" r="6"/></g><g fill="#fff8e6"><circle cx="62" cy="40" r="4"/><circle cx="46" cy="60" r="3.5"/><circle cx="76" cy="62" r="4"/><circle cx="60" cy="84" r="3.5"/></g><g fill="#5f9150"><ellipse cx="54" cy="52" rx="6" ry="3.2" transform="rotate(-30 54 52)"/><ellipse cx="70" cy="78" rx="6" ry="3.2" transform="rotate(25 70 78)"/><ellipse cx="88" cy="58" rx="5" ry="2.8" transform="rotate(70 88 58)"/></g>`,
+pasta:`<ellipse cx="60" cy="104" rx="44" ry="7" fill="#1b2247" opacity=".08"/><path d="M58 50 78 14" stroke="#a7adc0" stroke-width="5" stroke-linecap="round"/><path d="M74 12l-3 7M79 14l-3 7M84 16l-3 7" stroke="#a7adc0" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="40" ry="18" fill="#f2c766"/><g fill="none" stroke="#dfa942" stroke-width="2.4" stroke-linecap="round"><path d="M28 58q8-10 16 0t16 0 16 0 14 0"/><path d="M34 50q8-8 14 0t14 0 14 0"/><path d="M36 66q8-6 14 0t14 0 14 0"/></g><path d="M44 50q16-14 32 0q-4 8-16 7q-12 1-16-7z" fill="#d9553b"/><ellipse cx="62" cy="46" rx="6" ry="3" fill="#5f9150" transform="rotate(-20 62 46)"/><path d="M16 60h88a44 36 0 0 1-88 0z" fill="#3f5ea8"/><path d="M16 60h88" stroke="#2f4a8c" stroke-width="4" stroke-linecap="round"/><path d="M30 74q30 14 60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>`,
+tiramisu:`<ellipse cx="60" cy="98" rx="50" ry="12" fill="#fff" stroke="#e6d8c8" stroke-width="2"/><path d="M26 52 70 40l26 10v38l-26 10-44-10z" fill="#f8ead1"/><path d="M26 52l44 10v36l-44-10z" fill="#fbf0dc"/><path d="M26 60l44 10v8L26 68z" fill="#a46c45"/><path d="M26 76l44 10v8L26 84z" fill="#8a5a3c"/><path d="M70 62l26-12v38L70 98z" fill="#ead2ad"/><path d="M70 70l26-12v8L70 78zM70 86l26-12v8L70 94z" fill="#7c4f33"/><path d="M26 52 70 40l26 10-26 12z" fill="#6e4229"/><g fill="#55311d"><circle cx="48" cy="50" r="1.4"/><circle cx="62" cy="46" r="1.4"/><circle cx="74" cy="52" r="1.4"/><circle cx="56" cy="54" r="1.2"/><circle cx="84" cy="50" r="1.2"/></g><circle cx="68" cy="44" r="5" fill="#d94a5a"/><ellipse cx="60" cy="42" rx="6" ry="3" fill="#6fae73" transform="rotate(-25 60 42)"/>`,
+colosseo:`<ellipse cx="60" cy="104" rx="50" ry="6" fill="#1b2247" opacity=".08"/><path d="M10 100V46q50-22 100-4v12q-6-4-10 2v44z" fill="#ecc89e"/><path d="M10 46q50-22 100-4" stroke="#d3a777" stroke-width="3" fill="none"/><path d="M10 64q50-14 100-2M10 82q50-10 100 0" stroke="#d3a777" stroke-width="3" fill="none"/><g fill="#b98457"><rect x="16" y="50" width="8" height="10" rx="4"/><rect x="30" y="47" width="8" height="11" rx="4"/><rect x="44" y="45" width="8" height="11" rx="4"/><rect x="58" y="44" width="8" height="11" rx="4"/><rect x="72" y="44" width="8" height="11" rx="4"/><rect x="86" y="45" width="8" height="11" rx="4"/><rect x="16" y="67" width="8" height="12" rx="4"/><rect x="30" y="66" width="8" height="12" rx="4"/><rect x="44" y="65" width="8" height="12" rx="4"/><rect x="58" y="64" width="8" height="12" rx="4"/><rect x="72" y="64" width="8" height="12" rx="4"/><rect x="86" y="65" width="8" height="12" rx="4"/><rect x="100" y="66" width="6" height="12" rx="3"/><rect x="16" y="85" width="8" height="15" rx="4"/><rect x="30" y="84" width="8" height="16" rx="4"/><rect x="44" y="84" width="8" height="16" rx="4"/><rect x="58" y="84" width="8" height="16" rx="4"/><rect x="72" y="84" width="8" height="16" rx="4"/><rect x="86" y="84" width="8" height="16" rx="4"/><rect x="100" y="85" width="6" height="15" rx="3"/></g>`,
+pisa:`<ellipse cx="60" cy="106" rx="34" ry="6" fill="#8fb37f"/><g transform="rotate(7 60 104)"><rect x="40" y="26" width="40" height="78" rx="3" fill="#fbf3e6"/><rect x="46" y="12" width="28" height="16" rx="3" fill="#fbf3e6"/><path d="M40 40h40M40 54h40M40 68h40M40 82h40M40 96h40M46 22h28" stroke="#d6c3a5" stroke-width="2.2"/><g fill="#d6c3a5"><rect x="45" y="29" width="5" height="9" rx="2.5"/><rect x="57.5" y="29" width="5" height="9" rx="2.5"/><rect x="70" y="29" width="5" height="9" rx="2.5"/><rect x="45" y="43" width="5" height="9" rx="2.5"/><rect x="57.5" y="43" width="5" height="9" rx="2.5"/><rect x="70" y="43" width="5" height="9" rx="2.5"/><rect x="45" y="57" width="5" height="9" rx="2.5"/><rect x="57.5" y="57" width="5" height="9" rx="2.5"/><rect x="70" y="57" width="5" height="9" rx="2.5"/><rect x="45" y="71" width="5" height="9" rx="2.5"/><rect x="57.5" y="71" width="5" height="9" rx="2.5"/><rect x="70" y="71" width="5" height="9" rx="2.5"/><rect x="45" y="85" width="5" height="9" rx="2.5"/><rect x="57.5" y="85" width="5" height="9" rx="2.5"/><rect x="70" y="85" width="5" height="9" rx="2.5"/><rect x="51" y="14" width="4" height="7" rx="2"/><rect x="58" y="14" width="4" height="7" rx="2"/><rect x="65" y="14" width="4" height="7" rx="2"/></g><rect x="38" y="100" width="44" height="5" rx="2" fill="#e8dac3"/></g>`,
+caffe:`<ellipse cx="60" cy="96" rx="40" ry="10" fill="#fff" stroke="#e6d8c8" stroke-width="2"/><ellipse cx="60" cy="94" rx="24" ry="5" fill="#efe3d4"/><path d="M84 66a10 10 0 1 1 0 16" stroke="#1b2247" stroke-width="5" fill="none"/><path d="M34 54h52v16a26 24 0 0 1-52 0z" fill="#fff" stroke="#1b2247" stroke-width="4" stroke-linejoin="round"/><ellipse cx="60" cy="56" rx="24" ry="5" fill="#6b4129"/><path d="M38 66h44" stroke="#e06a3b" stroke-width="4"/><g fill="none" stroke="#e06a3b" stroke-width="3.5" stroke-linecap="round"><path d="M50 44q-6-8 0-14t0-14"/><path d="M62 44q-6-8 0-14t0-14"/><path d="M74 44q-6-8 0-14t0-14"/></g>`,
+gondola:`<path d="M40 70V40q20-20 40 0v30" fill="none" stroke="#ecc89e" stroke-width="8"/><rect x="34" y="66" width="52" height="8" rx="2" fill="#ecc89e"/><g transform="translate(96 22)"><rect x="-3" y="0" width="6" height="58" fill="#fff"/><g fill="#d9553b"><rect x="-3" y="4" width="6" height="7"/><rect x="-3" y="18" width="6" height="7"/><rect x="-3" y="32" width="6" height="7"/><rect x="-3" y="46" width="6" height="7"/></g><circle cx="0" cy="-2" r="4" fill="#f2c766"/></g><path d="M6 76q54 34 104-6l4-12q-4 14-12 16Q60 92 10 72z" fill="#1b2247"/><path d="M104 66l8-14 4 2-6 14z" fill="#1b2247"/><path d="M40 82h30" stroke="#e06a3b" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#8fbbe3" stroke-width="3.5" stroke-linecap="round"><path d="M8 100q8-6 16 0t16 0 16 0 16 0 16 0 16 0"/><path d="M20 110q8-6 16 0t16 0 16 0 16 0"/></g>`,
+vespa:`<ellipse cx="60" cy="102" rx="48" ry="6" fill="#1b2247" opacity=".08"/><path d="M78 30l14-6" stroke="#1b2247" stroke-width="5" stroke-linecap="round"/><path d="M82 30l-8 50" stroke="#7fb79f" stroke-width="9" stroke-linecap="round"/><circle cx="82" cy="40" r="6" fill="#f6e7a5" stroke="#1b2247" stroke-width="2"/><path d="M18 86q0-30 32-30h12l12 28z" fill="#7fb79f"/><path d="M58 84h26q10 0 14 4" stroke="#7fb79f" stroke-width="10" stroke-linecap="round" fill="none"/><rect x="28" y="48" width="30" height="10" rx="5" fill="#1b2247"/><path d="M24 74q6-8 18-8" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><circle cx="34" cy="90" r="12" fill="#1b2247"/><circle cx="34" cy="90" r="5" fill="#c6cad8"/><circle cx="94" cy="90" r="12" fill="#1b2247"/><circle cx="94" cy="90" r="5" fill="#c6cad8"/>`,
+gelato:`<path d="M42 62h36L62 112q-2 4-4 0z" fill="#e7a55a"/><path d="M46 70l22 14M50 82l14 10M44 62l28 18M76 70 54 84M72 82 58 92M76 62 48 80" stroke="#c98a40" stroke-width="2"/><circle cx="60" cy="58" r="20" fill="#fff4e0"/><g fill="#6b4129"><circle cx="52" cy="58" r="1.8"/><circle cx="64" cy="64" r="1.8"/><circle cx="68" cy="54" r="1.8"/><circle cx="56" cy="66" r="1.5"/></g><circle cx="60" cy="38" r="17" fill="#b7d38c"/><circle cx="60" cy="21" r="14" fill="#f3a5b0"/><path d="M42 62q6 6 12 0t12 0 12 0" stroke="#fff4e0" stroke-width="5" fill="none"/><circle cx="62" cy="7" r="5" fill="#d9553b"/><path d="M62 4q4-6 10-6" stroke="#5f9150" stroke-width="2" fill="none"/>`,
+limoni:`<path d="M14 40q40-20 92 6" stroke="#7a5a3a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#6fa35e"><ellipse cx="36" cy="26" rx="14" ry="6" transform="rotate(-25 36 26)"/><ellipse cx="74" cy="26" rx="14" ry="6" transform="rotate(20 74 26)"/><ellipse cx="96" cy="34" rx="12" ry="5" transform="rotate(40 96 34)"/></g><g transform="rotate(-15 42 74)"><ellipse cx="42" cy="74" rx="24" ry="19" fill="#f6d44a"/><path d="M16 74l-4 0M68 74l4 0" stroke="#e8bd2c" stroke-width="5" stroke-linecap="round"/><ellipse cx="34" cy="66" rx="8" ry="4" fill="#fff" opacity=".45"/></g><g transform="rotate(20 84 70)"><ellipse cx="84" cy="70" rx="20" ry="16" fill="#f8de62"/><path d="M62 70h-3M106 70h3" stroke="#e8bd2c" stroke-width="5" stroke-linecap="round"/><ellipse cx="78" cy="63" rx="7" ry="3.5" fill="#fff" opacity=".45"/></g><path d="M40 52l-2-10M82 52l2-10" stroke="#7a5a3a" stroke-width="3" stroke-linecap="round"/>`,
+mercato:`<ellipse cx="60" cy="106" rx="46" ry="6" fill="#1b2247" opacity=".08"/><path d="M30 56q30-44 60 0" stroke="#c98a40" stroke-width="5" fill="none"/><g fill="#e2553f"><circle cx="40" cy="58" r="14"/><circle cx="64" cy="54" r="15"/><circle cx="84" cy="60" r="13"/></g><g fill="#5f9150"><path d="M40 44l3 4 5-1-3 4 3 4-5-1-3 4-3-4-5 1 3-4-3-4 5 1z"/><path d="M64 39l3 4 5-1-3 4 3 4-5-1-3 4-3-4-5 1 3-4-3-4 5 1z"/><path d="M84 47l3 4 5-1-3 4 3 4-5-1-3 4-3-4-5 1 3-4-3-4 5 1z"/></g><ellipse cx="36" cy="54" rx="4" ry="2.5" fill="#fff" opacity=".4"/><ellipse cx="60" cy="49" rx="4" ry="2.5" fill="#fff" opacity=".4"/><path d="M18 64h84l-10 40H28z" fill="#e7a55a"/><path d="M22 76h76M25 88h70M28 100h64" stroke="#c98a40" stroke-width="2.5"/><path d="M40 64v40M60 64v40M80 64v40" stroke="#c98a40" stroke-width="2.5"/><rect x="14" y="60" width="92" height="8" rx="4" fill="#d29550"/>`,
+duomo:`<ellipse cx="60" cy="106" rx="50" ry="5" fill="#1b2247" opacity=".08"/><rect x="56" y="8" width="8" height="12" rx="2" fill="#fbf3e6"/><circle cx="60" cy="7" r="3" fill="#f2c766"/><path d="M30 60q0-40 30-42q30 2 30 42z" fill="#d9774b"/><path d="M60 18v42M46 24q-6 16-6 36M74 24q6 16 6 36" stroke="#fbf3e6" stroke-width="2.5" fill="none"/><rect x="26" y="58" width="68" height="14" rx="2" fill="#fbf3e6"/><g fill="#8fb37f"><rect x="32" y="61" width="5" height="8" rx="2.5"/><rect x="44" y="61" width="5" height="8" rx="2.5"/><rect x="57.5" y="61" width="5" height="8" rx="2.5"/><rect x="71" y="61" width="5" height="8" rx="2.5"/><rect x="83" y="61" width="5" height="8" rx="2.5"/></g><rect x="10" y="72" width="100" height="32" rx="2" fill="#fbf3e6"/><path d="M10 80h100M10 96h100" stroke="#8fb37f" stroke-width="2.5"/><path d="M10 88h100" stroke="#e6a8a0" stroke-width="2.5"/><path d="M52 104V90q8-8 16 0v14z" fill="#d9774b"/><g fill="#8fb37f"><rect x="20" y="82" width="6" height="12" rx="3"/><rect x="36" y="82" width="6" height="12" rx="3"/><rect x="78" y="82" width="6" height="12" rx="3"/><rect x="94" y="82" width="6" height="12" rx="3"/></g>`
+};
+const svg=(k,cls)=>`<svg ${cls?`class="${cls}" `:''}viewBox="0 0 120 120" aria-hidden="true">${ART[k]}</svg>`;
+/* One motif per lesson */
+const LART=['vespa','limoni','colosseo','gelato','caffe','pizza','duomo','pisa','pasta','gondola','mercato','tiramisu'];
+const LCOL=i=>'c'+(i%4);
+const BANDBG=['#dde9fb','#f6d3d0','#dbe6d4','#fbe8c3'];
+const OLIVE=(x,y,r,s)=>`<svg class="leaf" style="left:${x};top:${y};transform:rotate(${r}deg) scale(${s||1})" width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><path d="M8 82Q40 50 82 8" stroke="#e7a596" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#eeb3a6"><ellipse cx="26" cy="56" rx="12" ry="5" transform="rotate(-70 26 56)"/><ellipse cx="38" cy="66" rx="12" ry="5" transform="rotate(10 38 66)"/><ellipse cx="44" cy="38" rx="12" ry="5" transform="rotate(-70 44 38)"/><ellipse cx="56" cy="48" rx="12" ry="5" transform="rotate(10 56 48)"/><ellipse cx="62" cy="20" rx="12" ry="5" transform="rotate(-70 62 20)"/><ellipse cx="72" cy="30" rx="12" ry="5" transform="rotate(10 72 30)"/></g><circle cx="50" cy="58" r="4" fill="#d98a7a"/><circle cx="66" cy="40" r="4" fill="#d98a7a"/></svg>`;
+const HERO=`<svg class="heroart" viewBox="0 0 360 200" aria-hidden="true"><g opacity=".95"><g transform="translate(96 -8) scale(1.12)">${ART.colosseo}</g><g transform="translate(262 -4) scale(.9)">${ART.pisa}</g><g transform="translate(-6 10) scale(.8)">${ART.duomo}</g></g><path d="M0 150q90-26 180-8t180-6v64H0z" fill="#fdf7ee"/><g transform="translate(2 78) scale(1)">${ART.pasta}</g><g transform="translate(112 56) scale(1.18)">${ART.pizza}</g><g transform="translate(240 76) scale(1)">${ART.tiramisu}</g></svg>`;
+const WAVE=`<svg class="wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v22q-30 36-62 18t-56 6-64 14-60-18-58 4-60-10-40 0z" fill="#f7d5cd"/></svg>`;
 
-function header(t,s,back){ht.textContent=t;hs.textContent=s;hr.innerHTML=back?'<button class="back" data-a="home">Übersicht</button>':'<span class="streak">'+streak()+(streak()===1?' Tag':' Tage')+' in Folge</span>'}
+const app=document.getElementById('app'),stk=document.getElementById('streak'),tl=document.getElementById('toplabel');
+let cur=null,tab='lern',sess=null,filt='alle';
+
+function top(label){tl.textContent=label;const n=streak();stk.innerHTML=n+'<small>'+(n===1?'Tag':'Tage')+'</small>';stk.title=n+(n===1?' Tag':' Tage')+' in Folge'}
+
+const FILTERS=[['alle','Alle'],['neu','Neu'],['dran','Am Lernen'],['fertig','Geschafft']];
+function pct(i){return Math.round(known(i)/items[i].length*100)}
+function seenL(i){return items[i].some(x=>S.c[x.id])}
+function cardsHTML(){
+  const idx=L.map((l,i)=>i).filter(i=>filt==='alle'||(filt==='neu'&&!seenL(i))||(filt==='dran'&&seenL(i)&&pct(i)<80)||(filt==='fertig'&&pct(i)>=80));
+  if(!idx.length)return`<p class="empty">${filt==='fertig'?'Noch keine Lektion geschafft – forza!':'Hier ist gerade nichts.'}</p>`;
+  return idx.map(i=>{const l=L[i],p=pct(i);return`<button class="les ${LCOL(i)}" data-a="open" data-l="${i}" aria-label="Lektion ${i+1}: ${esc(l.t)}, ${p} Prozent">${svg(LART[i])}<small>Lektion ${i+1} · ${p}%</small><h3>${esc(l.t)}</h3><div class="de">${esc(l.de)}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join('');
+}
 
 function home(){
-  cur=null;sess=null;header('Italiano ogni giorno','Dein täglicher Begleiter zum Buch',false);
+  cur=null;sess=null;top('Home');
   const d=due().length,learned=Object.values(S.c).filter(c=>c.b>=2).length,seen=Object.keys(S.c).length;
-  const nextL=L.findIndex((l,i)=>known(i)<items[i].length*.8);
+  const nextL=Math.max(0,L.findIndex((l,i)=>known(i)<items[i].length*.8));
   app.innerHTML=`
-  <section class="hero"><div><h2>${d?d+' Karten fällig':'Alles wiederholt'}</h2><p>${d?'Kurze Wiederholung – ideal für unterwegs.':(seen?'Bravissimo! Weiter mit einer neuen Lektion.':'Starte mit Lektion 1 – Ciao!')}</p></div>
-  ${d?'<button class="big" data-a="review">Wiederholen</button>':`<button class="big" data-a="open" data-l="${nextL<0?0:nextL}">Lektion ${(nextL<0?0:nextL)+1} öffnen</button>`}</section>
-  <div class="stats"><div class="stat"><b>${learned}</b><span>sicher gelernt</span></div><div class="stat"><b>${seen}</b><span>schon geübt</span></div><div class="stat"><b>${all.length}</b><span>Wörter &amp; Sätze total</span></div></div>
-  <h2 class="sec">Lektionen</h2>
-  <div class="grid">${L.map((l,i)=>{const p=Math.round(known(i)/items[i].length*100);return`<button class="les" data-a="open" data-l="${i}"><small>Lektion ${i+1} · ${p}%</small><h3>${esc(l.t)}</h3><div class="de">${esc(l.de)}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join('')}</div>
-  <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Tipp: Nutze die App immer auf demselben Handy.</p>`;
+  <section class="hero">
+    ${OLIVE('-14px','60px',-10)}${OLIVE('calc(100% - 70px)','40px',100,.8)}
+    <h1>Italiano<br>ogni giorno</h1>
+    <p>${d?`${d} Karten warten auf dich. Eine kurze Wiederholung, ideal für unterwegs.`:(seen?'Bravissimo! Alles wiederholt. Weiter mit einer neuen Lektion.':'Lerne Italienisch in kleinen Häppchen, jeden Tag ein bisschen.')}</p>
+    ${d?'<button class="pill" data-a="review">Wiederholen</button>':`<button class="pill" data-a="open" data-l="${nextL}">${seen?'Weiterlernen':'Iniziamo!'}</button>`}
+    ${HERO}
+  </section>
+  <section class="sheet">
+    <div class="handle"></div>
+    <h2 class="hi">Ciao!</h2>
+    <p class="hisub">Was möchtest du heute lernen?</p>
+    <div class="tabs" role="tablist">${FILTERS.map(([k,n])=>`<button role="tab" aria-selected="${k===filt}" data-a="filt" data-f="${k}">${n}</button>`).join('')}</div>
+    <div class="car" id="car">${cardsHTML()}</div>
+    <div class="sechead"><h2 class="sec">Heute</h2><span>${d?d+' fällig':'alles erledigt'}</span></div>
+    <button class="item" data-a="${d?'review':'open'}" data-l="${nextL}"><span class="ico" style="background:#f6d3d0">${svg('tiramisu')}</span><span><b>${d?'Wiederholung':'Lektion '+(nextL+1)+': '+esc(L[nextL].t)}</b><span>${d?'Fällige Karten aus allen Lektionen. Ein paar Minuten reichen.':esc(L[nextL].de)+'. Lernen, dann mit Karten üben.'}</span></span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="item" data-a="open" data-l="4" data-t="hoeren"><span class="ico" style="background:#dde9fb">${svg('caffe')}</span><span><b>Hörtraining al bar</b><span>Hör zu und erkenne, was bestellt wird.</span></span><span class="chev" aria-hidden="true">›</span></button>
+    <div class="sechead" style="margin-top:16px"><h2 class="sec">Dein Fortschritt</h2></div>
+    <div class="stats"><div class="stat"><b>${learned}</b><span>sicher gelernt</span></div><div class="stat"><b>${seen}</b><span>schon geübt</span></div><div class="stat"><b>${all.length}</b><span>Wörter &amp; Sätze</span></div></div>
+    <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert.</p>
+  </section>`;
   scrollTo(0,0);
 }
 
+function shell(label,title,sub,art,bg){
+  top(label);
+  app.innerHTML=`<section class="band" style="background:${bg}">${OLIVE('-20px','90px',-20,.9)}${OLIVE('calc(100% - 64px)','150px',150,.7)}${svg(art,'art')}</section>
+  <section class="sheet"><div class="handle"></div><h2 class="lt">${esc(title)}</h2><p class="ls">${esc(sub)}</p><div id="tabs"></div><div id="pane"></div></section>`;
+}
+
 function lesson(i,t){
-  cur=i;tab=t||'lern';const l=L[i];header('Lektion '+(i+1)+': '+l.t,l.de,true);
-  const tabs=[['lern','Lernen'],['karten','Karteikarten'],['quiz','Quiz'],['hoeren','Hören'],['schreiben','Schreiben']];
-  app.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}">${n}</button>`).join('')}</div><div id="pane"></div>`;
+  const fresh=cur!==i;cur=i;tab=t||'lern';const l=L[i];
+  if(fresh||!document.getElementById('pane'))shell('Lektion '+(i+1),l.t,l.de,LART[i],BANDBG[i%4]);
+  const tabs=[['lern','Lernen'],['karten','Karten'],['quiz','Quiz'],['hoeren','Hören'],['schreiben','Schreiben']];
+  document.getElementById('tabs').innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}">${n}</button>`).join('')}</div>`;
   ({lern:learn,karten:()=>startCards(items[i]),quiz:()=>startQuiz(items[i],'quiz'),hoeren:()=>startQuiz(items[i],'hoeren'),schreiben:()=>startWrite(items[i])})[tab]();
+  if(fresh)scrollTo(0,0);
 }
 const pane=()=>document.getElementById('pane');
 
 function learn(){
   const l=L[cur],it=items[cur];
   const row=x=>`<div class="voc"><span class="it">${esc(x.it)}</span><span class="de">${esc(x.de)}</span><button class="spk" data-a="say" data-s="${esc(x.it)}" aria-label="Vorlesen: ${esc(x.it)}">${SPK}</button></div>`;
-  pane().innerHTML=`<h2 class="sec">Wörter</h2>${it.slice(0,l.v.length).map(row).join('')}
+  pane().innerHTML=`<div class="sechead"><h2 class="sec">Wörter</h2><span>${l.v.length}</span></div>${it.slice(0,l.v.length).map(row).join('')}
   <div class="tip"><h3>${esc(l.g[0])}</h3><div>${l.g[1]}</div></div>
-  <h2 class="sec">Sätze</h2>${it.slice(l.v.length).map(row).join('')}
-  <div class="row" style="margin-top:20px"><button class="big" data-a="tab" data-t="karten">Jetzt üben</button></div>`;
+  <div class="sechead"><h2 class="sec">Sätze</h2><span>${it.length-l.v.length}</span></div>${it.slice(l.v.length).map(row).join('')}
+  <div class="center"><button class="pill" data-a="tab" data-t="karten">Jetzt üben</button></div>`;
 }
 
 function startCards(list){sess={k:'cards',q:shuf(list),i:0,ok:0,flip:false,dir:Math.random()<.5};cards()}
 function cards(){
-  const s=sess,el=cur===null?app:pane();
+  const s=sess,el=pane();
   if(s.i>=s.q.length)return finish(el,s.ok,s.q.length);
   const x=s.q[s.i],front=s.dir?x.de:x.it,back=s.dir?x.it:x.de;
   el.innerHTML=`<div class="prog">Karte ${s.i+1} von ${s.q.length} · Tippe auf die Karte zum Umdrehen</div>
-  <div class="flash"><button class="fc ${s.flip?'back':''}" data-a="flip">${esc(s.flip?back:front)}<small>${s.flip?(s.dir?'Italienisch':'Deutsch'):(s.dir?'Wie heisst das auf Italienisch?':'Was bedeutet das?')}</small></button></div>
-  ${s.flip?`<div class="row"><button class="again" data-a="g0">Nochmal</button><button class="spk" style="flex:0 0 48px" data-a="say" data-s="${esc(x.it)}" aria-label="Vorlesen">${SPK}</button><button class="good" data-a="g1">Gewusst</button></div>`:''}`;
+  <div class="flash"><button class="fc ${s.flip?'c3':(cur===null?'c1':LCOL(cur))}" data-a="flip">${esc(s.flip?back:front)}<small>${s.flip?(s.dir?'Italienisch':'Deutsch'):(s.dir?'Wie heisst das auf Italienisch?':'Was bedeutet das?')}</small></button></div>
+  ${s.flip?`<div class="row"><button class="pill ghost" data-a="g0">Nochmal</button><button class="spk" style="flex:0 0 48px" data-a="say" data-s="${esc(x.it)}" aria-label="Vorlesen">${SPK}</button><button class="pill good" data-a="g1">Gewusst</button></div>`:''}`;
   if(s.flip)say(x.it);
 }
 
 function startQuiz(list,mode){sess={k:mode,q:shuf(list).slice(0,10),i:0,ok:0,ans:null,pool:list.length>=4?list:all};quiz()}
 function quiz(){
-  const s=sess,el=cur===null?app:pane();
+  const s=sess,el=pane();
   if(s.i>=s.q.length)return finish(el,s.ok,s.q.length);
   const x=s.q[s.i];
   if(!s.opts){const others=shuf(s.pool.filter(y=>y.id!==x.id&&y.de!==x.de)).slice(0,3);s.opts=shuf([x,...others])}
   const h=s.k==='hoeren';
-  const prompt=h?`<button class="big" data-a="say" data-s="${esc(x.it)}">${SPK} Nochmal anhören</button>`:`<h2 class="q">${esc(x.it)}</h2>`;
+  const prompt=h?`<div class="listen"><button class="pill" data-a="say" data-s="${esc(x.it)}">${SPK} Nochmal anhören</button></div>`:`<h2 class="q">${esc(x.it)}</h2>`;
   el.innerHTML=`<div class="prog">Frage ${s.i+1} von ${s.q.length} · ${h?'Was hörst du?':'Was bedeutet das?'}</div>${prompt}
-  <div class="opts" style="margin-top:16px">${s.opts.map((o,k)=>`<button data-a="pick" data-k="${k}" class="${s.ans===null?'':(o.id===x.id?'r':(s.ans===k?'w':''))}">${esc(o.de)}</button>`).join('')}</div>
-  ${s.ans!==null?`<p class="fb ${s.opts[s.ans].id===x.id?'ok':'no'}">${s.opts[s.ans].id===x.id?'Giusto!':'Leider falsch – richtig: '+esc(x.it)+' = '+esc(x.de)}</p><div class="row"><button class="big" data-a="next">Weiter</button></div>`:''}`;
+  <div class="opts">${s.opts.map((o,k)=>`<button data-a="pick" data-k="${k}" class="${s.ans===null?'':(o.id===x.id?'r':(s.ans===k?'w':''))}">${esc(o.de)}</button>`).join('')}</div>
+  ${s.ans!==null?`<p class="fb ${s.opts[s.ans].id===x.id?'ok':'no'}">${s.opts[s.ans].id===x.id?'Giusto!':'Leider falsch – richtig: '+esc(x.it)+' = '+esc(x.de)}</p><div class="row"><button class="pill" data-a="next">Weiter</button></div>`:''}`;
   if(h&&s.ans===null&&!s.played){s.played=1;say(x.it)}
 }
 
 function startWrite(list){sess={k:'write',q:shuf(list).slice(0,10),i:0,ok:0,res:null};write()}
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
 function write(){
-  const s=sess,el=cur===null?app:pane();
+  const s=sess,el=pane();
   if(s.i>=s.q.length)return finish(el,s.ok,s.q.length);
   const x=s.q[s.i];
   el.innerHTML=`<div class="prog">Aufgabe ${s.i+1} von ${s.q.length} · Schreib es auf Italienisch</div><h2 class="q">${esc(x.de)}</h2>
   <form id="wf"><input class="inp" id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auf Italienisch …" ${s.res?'disabled':''}>
   <div class="acc">${['à','è','é','ì','ò','ù'].map(c=>`<button type="button" data-a="acc" data-c="${c}">${c}</button>`).join('')}</div>
-  ${s.res?`<p class="fb ${s.res==='ok'?'ok':'no'}">${s.res==='ok'?'Perfetto!':'Richtig wäre: '+esc(x.it)}</p><div class="row"><button type="button" class="big" data-a="wnext">Weiter</button></div>`:'<div class="row" style="margin-top:12px"><button class="big">Prüfen</button></div>'}</form>`;
+  ${s.res?`<p class="fb ${s.res==='ok'?'ok':'no'}">${s.res==='ok'?'Perfetto!':'Richtig wäre: '+esc(x.it)}</p><div class="row"><button type="button" class="pill" data-a="wnext">Weiter</button></div>`:'<div class="row" style="margin-top:12px"><button class="pill">Prüfen</button></div>'}</form>`;
   const wi=document.getElementById('wi');if(s.res){wi.value=s.val||''}else wi.focus();
 }
 
 function finish(el,ok,n){
   const p=Math.round(ok/n*100);
-  el.innerHTML=`<div class="done"><h2>${p>=80?'Bravissimo!':p>=50?'Bene!':'Dai, ancora!'}</h2><p>${ok} von ${n} richtig (${p}%).</p><div class="row" style="justify-content:center;margin-top:16px"><button class="big" data-a="${cur===null?'home':'again'}">${cur===null?'Zur Übersicht':'Nochmal üben'}</button></div></div>`;
+  el.innerHTML=`<div class="done">${svg(p>=80?'gelato':p>=50?'pizza':'caffe')}<h2>${p>=80?'Bravissimo!':p>=50?'Bene!':'Dai, ancora!'}</h2><p>${ok} von ${n} richtig (${p}%).</p><div class="row" style="justify-content:center;margin-top:16px"><button class="pill" data-a="${cur===null?'home':'again'}">${cur===null?'Zur Übersicht':'Nochmal üben'}</button></div></div>`;
   sess=null;
 }
 
-function review(){cur=null;header('Wiederholung','Fällige Karten aus allen Lektionen',true);startCards(shuf(due()).slice(0,25))}
+function review(){cur=null;shell('Übersicht','Wiederholung','Fällige Karten aus allen Lektionen','gelato','#fbe8c3');startCards(shuf(due()).slice(0,25));scrollTo(0,0)}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=sess;
   if(a==='home')home();
-  else if(a==='open')lesson(+b.dataset.l);
+  else if(a==='open'){cur=null;lesson(+b.dataset.l,b.dataset.t)}
+  else if(a==='filt'){filt=b.dataset.f;b.parentNode.querySelectorAll('button').forEach(t=>t.setAttribute('aria-selected',t===b));const c=document.getElementById('car');c.innerHTML=cardsHTML();c.scrollLeft=0}
   else if(a==='tab')lesson(cur,b.dataset.t);
   else if(a==='review')review();
   else if(a==='again')lesson(cur,tab);
