@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italiano ogni giorno</title>
+<meta name="claude:search" content="Eine mobile Lern-App für Italienisch auf Anfängerniveau (A1) mit 12 Lektionen. Man lernt Vokabeln und Sätze mit Karteikarten und Wiederholung in Abständen, löst Quizfragen, übt Schreiben und Hören mit Sprachausgabe. Kräftiges Tomatenrot und Zitronengelb auf weissem Grund, ähnlich einer Vokabeltrainer- oder Sprachlern-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f0c);--ink:light-dark(#1d1714,#fbefe9);--mute:light-dark(#6b5d56,#c4aea4);--red:#d6301e;--redd:light-dark(#b22412,#ff5a43);--sun:#ffd23f;--card:light-dark(#fff4ef,#2a1814);--line:light-dark(#f0d9cf,#3d2620);--ok:light-dark(#1d7a46,#5fd393)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input{font:inherit;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:18px 0 22px}
+header .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header h1{font-size:clamp(26px,6vw,40px)}
+header p{margin:2px 0 0;opacity:.9;font-size:14px}
+.streak{background:var(--sun);color:#1d1714;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.back{background:rgba(255,255,255,.18);color:#fff;padding:0 14px;font-weight:600}
+</style>
+<header><div class="wrap">
+  <div><h1 id="htitle">Italiano ogni giorno</h1><p id="hsub">Dein täglicher Begleiter zum Buch</p></div>
+  <div id="hright"><span class="streak" id="streak">0 Tage in Folge</span></div>
+</div></header>
+
+<style>
+main{padding:20px 0 60px}
+.hero{background:var(--sun);color:#1d1714;border-radius:22px;padding:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.hero h2{font-size:clamp(28px,7vw,46px)}
+.hero p{margin:6px 0 0}
+.big{background:var(--red);color:#fff;font-weight:700;padding:0 22px;font-size:17px}
+.big:disabled{opacity:.45;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 26px}
+.stat{background:var(--card);border-radius:16px;padding:12px}
+.stat b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:28px;color:var(--redd)}
+.stat span{font-size:13px;color:var(--mute)}
+.sec{font-size:22px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.les{background:var(--card);color:var(--ink);text-align:left;padding:14px 16px;border-radius:16px;display:block;width:100%;border:2px solid transparent}
+.les:hover{border-color:var(--red)}
+.les small{color:var(--mute);font-weight:600}
+.les h3{font-size:19px;margin:4px 0 2px}
+.les .de{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:9px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.big{width:100%}}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tabs button{background:var(--card);color:var(--ink);padding:0 16px;font-weight:600;flex:none}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+.voc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.voc .it{font-weight:700}
+.voc .de{color:var(--mute)}
+.spk{background:var(--card);color:var(--redd);width:44px;padding:0;display:grid;place-items:center}
+.tip{background:var(--card);border-left:6px solid var(--sun);border-radius:12px;padding:14px 16px;margin:18px 0}
+.tip h3{font-size:17px;margin-bottom:6px}
+.flash{perspective:1000px;margin:10px 0 16px}
+.fc{background:var(--red);color:#fff;border-radius:22px;min-height:240px;display:grid;place-items:center;text-align:center;padding:24px;width:100%;font-size:clamp(26px,7vw,40px);font-family:"Archivo Black",sans-serif;line-height:1.15}
+.fc.back{background:var(--sun);color:#1d1714}
+.fc small{display:block;font:600 14px Inter,sans-serif;opacity:.8;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1 1 140px;font-weight:700}
+.again{background:var(--card);color:var(--ink)}
+.good{background:var(--ok);color:#fff}
+.q{font-size:clamp(24px,6vw,34px);margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--card);color:var(--ink);text-align:left;padding:10px 16px;font-weight:600;border:2px solid transparent}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--card))}
+.prog{color:var(--mute);font-size:14px;font-weight:600}
+.inp{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.fb{margin:12px 0;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--redd)}
+.done{text-align:center;padding:30px 10px}
+.done h2{font-size:34px;color:var(--redd);margin-bottom:8px}
+.acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acc button{background:var(--card);color:var(--ink);min-width:44px;font-weight:700}
+</style>
+
+<script>
+{
+const L=[
+{t:"Ciao!",de:"Begrüssen & Verabschieden",v:["ciao|hallo / tschüss","buongiorno|guten Morgen / guten Tag","buonasera|guten Abend","buonanotte|gute Nacht","arrivederci|auf Wiedersehen","a presto|bis bald","grazie|danke","prego|bitte (sehr) / gern geschehen","per favore|bitte (bei einer Bitte)","scusi|Entschuldigung (Sie)","sì|ja","no|nein"],p:["Come sta?|Wie geht es Ihnen?","Come stai?|Wie geht es dir?","Sto bene, grazie. E Lei?|Mir geht es gut, danke. Und Ihnen?","Piacere!|Freut mich!"],g:["Du und Sie","<b>tu</b> = du, <b>Lei</b> = Sie (immer gross geschrieben, grammatisch 3. Person). Deshalb: <i>Come stai?</i> (du) – <i>Come sta?</i> (Sie)."]},
+{t:"Mi chiamo…",de:"Sich vorstellen",v:["io|ich","tu|du","lui / lei|er / sie","noi|wir","voi|ihr","loro|sie (Plural)","il nome|der Name","di dove|woher","la Svizzera|die Schweiz","svizzero / svizzera|Schweizer / Schweizerin","tedesco|deutsch / Deutsch","abitare|wohnen"],p:["Mi chiamo Anna.|Ich heisse Anna.","Come ti chiami?|Wie heisst du?","Sono di Zurigo.|Ich bin aus Zürich.","Abito a Berna.|Ich wohne in Bern.","Parlo un po' di italiano.|Ich spreche ein bisschen Italienisch."],g:["Personalpronomen weglassen","Das Verb zeigt die Person schon an, darum lässt man das Pronomen meist weg: <i>Sono svizzera</i> statt <i>Io sono svizzera</i>."]},
+{t:"Essere e avere",de:"Die zwei wichtigsten Verben",v:["sono|ich bin","sei|du bist","è|er/sie/es ist, Sie sind","siamo|wir sind","siete|ihr seid","sono (loro)|sie sind","ho|ich habe","hai|du hast","ha|er/sie hat, Sie haben","abbiamo|wir haben","avete|ihr habt","hanno|sie haben"],p:["Ho fame.|Ich habe Hunger.","Ho sete.|Ich habe Durst.","Ho trent'anni.|Ich bin dreissig Jahre alt.","Sei stanco?|Bist du müde?"],g:["Alter mit avere","Auf Italienisch <i>hat</i> man Jahre: <b>Ho 40 anni</b>. Auch Hunger, Durst, Angst und Recht hat man: <i>ho fame, ho sete, ho paura, hai ragione</i>. Das <b>h</b> wird nie gesprochen."]},
+{t:"Uno, due, tre",de:"Zahlen 0–20 und Preise",v:["zero|0","uno|1","due|2","tre|3","quattro|4","cinque|5","sei|6","sette|7","otto|8","nove|9","dieci|10","undici|11","dodici|12","quindici|15","venti|20","cento|100"],p:["Quanto costa?|Wie viel kostet das?","Costa tre euro.|Es kostet drei Euro.","Che numero?|Welche Nummer?"],g:["Aussprache c","Vor <b>e</b> und <b>i</b> wird c wie «tsch» gesprochen: <i>cinque, dieci</i>. Sonst wie «k»: <i>quattro, cento</i>… wobei auch cento «tschento» ist, weil e folgt."]},
+{t:"Al bar",de:"Kaffee, Getränke, bestellen",v:["il caffè|der Espresso","il cappuccino|der Cappuccino","il cornetto|das Gipfeli / Croissant","l'acqua|das Wasser","frizzante|mit Kohlensäure","naturale|ohne Kohlensäure","il succo|der Saft","la birra|das Bier","il vino|der Wein","il conto|die Rechnung","il bicchiere|das Glas","lo zucchero|der Zucker"],p:["Vorrei un caffè, per favore.|Ich hätte gern einen Espresso, bitte.","Un cappuccino e un cornetto.|Einen Cappuccino und ein Gipfeli.","Il conto, per favore.|Die Rechnung, bitte.","Pago alla cassa?|Bezahle ich an der Kasse?"],g:["Bestimmter Artikel","Männlich: <b>il</b> (il caffè), <b>lo</b> vor s+Konsonant und z (lo zucchero), <b>l'</b> vor Vokal. Weiblich: <b>la</b> (la birra), <b>l'</b> vor Vokal (l'acqua)."]},
+{t:"La famiglia",de:"Familie",v:["la madre|die Mutter","il padre|der Vater","i genitori|die Eltern","il fratello|der Bruder","la sorella|die Schwester","il figlio|der Sohn","la figlia|die Tochter","il marito|der Ehemann","la moglie|die Ehefrau","il nonno|der Grossvater","la nonna|die Grossmutter","l'amico / l'amica|der Freund / die Freundin"],p:["Hai fratelli?|Hast du Geschwister?","Ho una sorella.|Ich habe eine Schwester.","Mia madre è di Milano.|Meine Mutter ist aus Mailand.","Sei sposato?|Bist du verheiratet?"],g:["Possessiv ohne Artikel","Bei Familienmitgliedern im Singular fällt der Artikel weg: <b>mia madre</b>, <b>mio padre</b>. Aber im Plural mit Artikel: <i>i miei genitori</i>."]},
+{t:"Che giorno è?",de:"Wochentage & Zeit",v:["lunedì|Montag","martedì|Dienstag","mercoledì|Mittwoch","giovedì|Donnerstag","venerdì|Freitag","sabato|Samstag","domenica|Sonntag","oggi|heute","domani|morgen","ieri|gestern","la settimana|die Woche","adesso|jetzt"],p:["Che ore sono?|Wie spät ist es?","Sono le tre.|Es ist drei Uhr.","È l'una.|Es ist ein Uhr.","A che ora?|Um wie viel Uhr?","Ci vediamo domani.|Wir sehen uns morgen."],g:["Uhrzeit","Man sagt <b>sono le</b> + Zahl (Plural, weil «die Stunden»): <i>sono le otto</i>. Nur bei eins: <b>è l'una</b>. Wochentage schreibt man klein."]},
+{t:"In città",de:"Wege & Orte",v:["la strada|die Strasse","la piazza|der Platz","la stazione|der Bahnhof","la chiesa|die Kirche","il museo|das Museum","la farmacia|die Apotheke","a destra|rechts","a sinistra|links","dritto|geradeaus","vicino|nah","lontano|weit","dov'è|wo ist"],p:["Scusi, dov'è la stazione?|Entschuldigung, wo ist der Bahnhof?","Vada dritto.|Gehen Sie geradeaus.","Giri a destra.|Biegen Sie rechts ab.","È lontano?|Ist es weit?"],g:["c'è und ci sono","<b>c'è</b> = es gibt (Singular), <b>ci sono</b> = es gibt (Plural): <i>C'è una farmacia qui vicino?</i>"]},
+{t:"Al ristorante",de:"Essen gehen",v:["il menù|die Speisekarte","l'antipasto|die Vorspeise","il primo|der erste Gang (Pasta, Risotto)","il secondo|der Hauptgang","il contorno|die Beilage","il dolce|die Nachspeise","la carne|das Fleisch","il pesce|der Fisch","le verdure|das Gemüse","buono|gut","la prenotazione|die Reservation","il coperto|das Gedeck"],p:["Un tavolo per due, per favore.|Einen Tisch für zwei, bitte.","Cosa mi consiglia?|Was empfehlen Sie mir?","Per me la pasta.|Für mich die Pasta.","Era buonissimo!|Es war ausgezeichnet!"],g:["Steigerung mit -issimo","Hänge <b>-issimo</b> an, um «sehr» auszudrücken: buono → <b>buonissimo</b>, bello → <b>bellissimo</b>."]},
+{t:"In viaggio",de:"Reisen & Zug",v:["il treno|der Zug","il biglietto|die Fahrkarte","il binario|das Gleis","andata e ritorno|hin und zurück","solo andata|einfach","partire|abfahren","arrivare|ankommen","il ritardo|die Verspätung","l'albergo|das Hotel","la camera|das Zimmer","la valigia|der Koffer","la chiave|der Schlüssel"],p:["Un biglietto per Roma, per favore.|Eine Fahrkarte nach Rom, bitte.","Da quale binario parte?|Von welchem Gleis fährt er ab?","Il treno è in ritardo.|Der Zug hat Verspätung.","Ho una prenotazione.|Ich habe eine Reservation."],g:["Biglietto entwerten","Regionalzug-Tickets ohne festes Datum müssen vor der Fahrt am Automaten <b>convalidato</b> (entwertet) werden – ein typischer Satz: <i>Ha convalidato il biglietto?</i>"]},
+{t:"Al mercato",de:"Einkaufen",v:["il pane|das Brot","il formaggio|der Käse","il latte|die Milch","la frutta|das Obst","la mela|der Apfel","il pomodoro|die Tomate","l'olio|das Öl","un chilo|ein Kilo","un etto|100 Gramm","caro|teuer","economico|günstig","basta|das reicht"],p:["Vorrei un etto di prosciutto.|Ich hätte gern 100 g Schinken.","Altro?|Sonst noch etwas?","No, basta così, grazie.|Nein, das ist alles, danke.","Quanto Le devo?|Was schulde ich Ihnen?"],g:["Plural","Männlich -o → <b>-i</b> (il pomodoro → i pomodori). Weiblich -a → <b>-e</b> (la mela → le mele). Auf -e → <b>-i</b> (il pane → i pani)."]},
+{t:"Parlare, mangiare",de:"Verben auf -are (Präsens)",v:["parlo|ich spreche","parli|du sprichst","parla|er/sie spricht, Sie sprechen","parliamo|wir sprechen","parlate|ihr sprecht","parlano|sie sprechen","mangiare|essen","lavorare|arbeiten","studiare|lernen / studieren","comprare|kaufen","ascoltare|zuhören","aspettare|warten"],p:["Lavoro in un ufficio.|Ich arbeite in einem Büro.","Studio l'italiano.|Ich lerne Italienisch.","Mangiamo insieme?|Essen wir zusammen?","Aspetto il treno.|Ich warte auf den Zug."],g:["Das Muster -are","Stamm + <b>-o, -i, -a, -iamo, -ate, -ano</b>. Betonung bei <i>parlano</i> auf der ersten Silbe: <b>PAR</b>-la-no."]}
+];
+const items=L.map((l,i)=>[...l.v,...l.p].map((s,j)=>{const [it,de]=s.split('|');return{id:i+'-'+j,it,de,l:i}}));
+const all=items.flat();
+const IV=[0,1,2,4,8,16,32];
+let S={c:{},days:[]};
+try{const r=localStorage.getItem('ital-v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('ital-v1',JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const due=()=>all.filter(x=>S.c[x.id]&&S.c[x.id].d<=today());
+const known=l=>items[l].filter(x=>S.c[x.id]&&S.c[x.id].b>=2).length;
+function mark(){const t=today();if(!S.days.includes(t)){S.days.push(t);save()}}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n===0&&k===today()){d.setDate(d.getDate()-1)}else break}return n}
+function grade(x,ok){const c=S.c[x.id]||{b:0};c.b=ok?Math.min(c.b+1,6):0;c.d=addDays(IV[c.b]);S.c[x.id]=c;mark();save()}
+
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^it/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='it-IT';if(voice)u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+const app=document.getElementById('app'),ht=document.getElementById('htitle'),hs=document.getElementById('hsub'),hr=document.getElementById('hright');
+let cur=null,tab='lern',sess=null;
+
+function header(t,s,back){ht.textContent=t;hs.textContent=s;hr.innerHTML=back?'<button class="back" data-a="home">Übersicht</button>':'<span class="streak">'+streak()+(streak()===1?' Tag':' Tage')+' in Folge</span>'}
+
+function home(){
+  cur=null;sess=null;header('Italiano ogni giorno','Dein täglicher Begleiter zum Buch',false);
+  const d=due().length,learned=Object.values(S.c).filter(c=>c.b>=2).length,seen=Object.keys(S.c).length;
+  const nextL=L.findIndex((l,i)=>known(i)<items[i].length*.8);
+  app.innerHTML=`
+  <section class="hero"><div><h2>${d?d+' Karten fällig':'Alles wiederholt'}</h2><p>${d?'Kurze Wiederholung – ideal für unterwegs.':(seen?'Bravissimo! Weiter mit einer neuen Lektion.':'Starte mit Lektion 1 – Ciao!')}</p></div>
+  ${d?'<button class="big" data-a="review">Wiederholen</button>':`<button class="big" data-a="open" data-l="${nextL<0?0:nextL}">Lektion ${(nextL<0?0:nextL)+1} öffnen</button>`}</section>
+  <div class="stats"><div class="stat"><b>${learned}</b><span>sicher gelernt</span></div><div class="stat"><b>${seen}</b><span>schon geübt</span></div><div class="stat"><b>${all.length}</b><span>Wörter &amp; Sätze total</span></div></div>
+  <h2 class="sec">Lektionen</h2>
+  <div class="grid">${L.map((l,i)=>{const p=Math.round(known(i)/items[i].length*100);return`<button class="les" data-a="open" data-l="${i}"><small>Lektion ${i+1} · ${p}%</small><h3>${esc(l.t)}</h3><div class="de">${esc(l.de)}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join('')}</div>
+  <p class="note">Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Tipp: Nutze die App immer auf demselben Handy.</p>`;
+  scrollTo(0,0);
+}
+
+function lesson(i,t){
+  cur=i;tab=t||'lern';const l=L[i];header('Lektion '+(i+1)+': '+l.t,l.de,true);
+  const tabs=[['lern','Lernen'],['karten','Karteikarten'],['quiz','Quiz'],['hoeren','Hören'],['schreiben','Schreiben']];
+  app.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}">${n}</button>`).join('')}</div><div id="pane"></div>`;
+  ({lern:learn,karten:()=>startCards(items[i]),quiz:()=>startQuiz(items[i],'quiz'),hoeren:()=>startQuiz(items[i],'hoeren'),schreiben:()=>startWrite(items[i])})[tab]();
+}
+const pane=()=>document.getElementById('pane');
+
+function learn(){
+  const l=L[cur],it=items[cur];
+  const row=x=>`<div class="voc"><span class="it">${esc(x.it)}</span><span class="de">${esc(x.de)}</span><button class="spk" data-a="say" data-s="${esc(x.it)}" aria-label="Vorlesen: ${esc(x.it)}">${SPK}</button></div>`;
+  pane().innerHTML=`<h2 class="sec">Wörter</h2>${it.slice(0,l.v.length).map(row).join('')}
+  <div class="tip"><h3>${esc(l.g[0])}</h3><div>${l.g[1]}</div></div>
+  <h2 class="sec">Sätze</h2>${it.slice(l.v.length).map(row).join('')}
+  <div class="row" style="margin-top:20px"><button class="big" data-a="tab" data-t="karten">Jetzt üben</button></div>`;
+}
+
+function startCards(list){sess={k:'cards',q:shuf(list),i:0,ok:0,flip:false,dir:Math.random()<.5};cards()}
+function cards(){
+  const s=sess,el=cur===null?app:pane();
+  if(s.i>=s.q.length)return finish(el,s.ok,s.q.length);
+  const x=s.q[s.i],front=s.dir?x.de:x.it,back=s.dir?x.it:x.de;
+  el.innerHTML=`<div class="prog">Karte ${s.i+1} von ${s.q.length} · Tippe auf die Karte zum Umdrehen</div>
+  <div class="flash"><button class="fc ${s.flip?'back':''}" data-a="flip">${esc(s.flip?back:front)}<small>${s.flip?(s.dir?'Italienisch':'Deutsch'):(s.dir?'Wie heisst das auf Italienisch?':'Was bedeutet das?')}</small></button></div>
+  ${s.flip?`<div class="row"><button class="again" data-a="g0">Nochmal</button><button class="spk" style="flex:0 0 48px" data-a="say" data-s="${esc(x.it)}" aria-label="Vorlesen">${SPK}</button><button class="good" data-a="g1">Gewusst</button></div>`:''}`;
+  if(s.flip)say(x.it);
+}
+
+function startQuiz(list,mode){sess={k:mode,q:shuf(list).slice(0,10),i:0,ok:0,ans:null,pool:list.length>=4?list:all};quiz()}
+function quiz(){
+  const s=sess,el=cur===null?app:pane();
+  if(s.i>=s.q.length)return finish(el,s.ok,s.q.length);
+  const x=s.q[s.i];
+  if(!s.opts){const others=shuf(s.pool.filter(y=>y.id!==x.id&&y.de!==x.de)).slice(0,3);s.opts=shuf([x,...others])}
+  const h=s.k==='hoeren';
+  const prompt=h?`<button class="big" data-a="say" data-s="${esc(x.it)}">${SPK} Nochmal anhören</button>`:`<h2 class="q">${esc(x.it)}</h2>`;
+  el.innerHTML=`<div class="prog">Frage ${s.i+1} von ${s.q.length} · ${h?'Was hörst du?':'Was bedeutet das?'}</div>${prompt}
+  <div class="opts" style="margin-top:16px">${s.opts.map((o,k)=>`<button data-a="pick" data-k="${k}" class="${s.ans===null?'':(o.id===x.id?'r':(s.ans===k?'w':''))}">${esc(o.de)}</button>`).join('')}</div>
+  ${s.ans!==null?`<p class="fb ${s.opts[s.ans].id===x.id?'ok':'no'}">${s.opts[s.ans].id===x.id?'Giusto!':'Leider falsch – richtig: '+esc(x.it)+' = '+esc(x.de)}</p><div class="row"><button class="big" data-a="next">Weiter</button></div>`:''}`;
+  if(h&&s.ans===null&&!s.played){s.played=1;say(x.it)}
+}
+
+function startWrite(list){sess={k:'write',q:shuf(list).slice(0,10),i:0,ok:0,res:null};write()}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+function write(){
+  const s=sess,el=cur===null?app:pane();
+  if(s.i>=s.q.length)return finish(el,s.ok,s.q.length);
+  const x=s.q[s.i];
+  el.innerHTML=`<div class="prog">Aufgabe ${s.i+1} von ${s.q.length} · Schreib es auf Italienisch</div><h2 class="q">${esc(x.de)}</h2>
+  <form id="wf"><input class="inp" id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auf Italienisch …" ${s.res?'disabled':''}>
+  <div class="acc">${['à','è','é','ì','ò','ù'].map(c=>`<button type="button" data-a="acc" data-c="${c}">${c}</button>`).join('')}</div>
+  ${s.res?`<p class="fb ${s.res==='ok'?'ok':'no'}">${s.res==='ok'?'Perfetto!':'Richtig wäre: '+esc(x.it)}</p><div class="row"><button type="button" class="big" data-a="wnext">Weiter</button></div>`:'<div class="row" style="margin-top:12px"><button class="big">Prüfen</button></div>'}</form>`;
+  const wi=document.getElementById('wi');if(s.res){wi.value=s.val||''}else wi.focus();
+}
+
+function finish(el,ok,n){
+  const p=Math.round(ok/n*100);
+  el.innerHTML=`<div class="done"><h2>${p>=80?'Bravissimo!':p>=50?'Bene!':'Dai, ancora!'}</h2><p>${ok} von ${n} richtig (${p}%).</p><div class="row" style="justify-content:center;margin-top:16px"><button class="big" data-a="${cur===null?'home':'again'}">${cur===null?'Zur Übersicht':'Nochmal üben'}</button></div></div>`;
+  sess=null;
+}
+
+function review(){cur=null;header('Wiederholung','Fällige Karten aus allen Lektionen',true);startCards(shuf(due()).slice(0,25))}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=sess;
+  if(a==='home')home();
+  else if(a==='open')lesson(+b.dataset.l);
+  else if(a==='tab')lesson(cur,b.dataset.t);
+  else if(a==='review')review();
+  else if(a==='again')lesson(cur,tab);
+  else if(a==='say')say(b.dataset.s);
+  else if(a==='flip'){s.flip=!s.flip;cards()}
+  else if(a==='g0'||a==='g1'){const ok=a==='g1';grade(s.q[s.i],ok);if(ok)s.ok++;else s.q.push(s.q[s.i]);s.i++;s.flip=false;s.dir=Math.random()<.5;cards()}
+  else if(a==='pick'){if(s.ans!==null)return;s.ans=+b.dataset.k;const ok=s.opts[s.ans].id===s.q[s.i].id;if(ok)s.ok++;grade(s.q[s.i],ok);quiz();if(!ok||s.k==='hoeren')say(s.q[s.i].it)}
+  else if(a==='next'){s.i++;s.ans=null;s.opts=null;s.played=0;quiz()}
+  else if(a==='acc'){const wi=document.getElementById('wi');if(wi&&!wi.disabled){const p=wi.selectionStart??wi.value.length;wi.value=wi.value.slice(0,p)+b.dataset.c+wi.value.slice(p);wi.focus();wi.setSelectionRange(p+1,p+1)}}
+  else if(a==='wnext'){s.i++;s.res=null;s.val='';write()}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='wf')return;e.preventDefault();const s=sess,x=s.q[s.i],v=document.getElementById('wi').value;
+  const opts=x.it.split('/').map(norm);const ok=opts.includes(norm(v))||norm(v)===norm(x.it);
+  s.res=ok?'ok':'no';s.val=v;if(ok)s.ok++;grade(x,ok);write();say(x.it);
+});
+home();
+}
+</script>
+</body>
+</html>
